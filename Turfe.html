@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turfe</title>
+    <title>Turfe amigo</title>
 </head>
 <body>
-    <h3>Turfe</h3>
+    <h3>Turfe amigo</h3>
+    <!-- separei em cadastro e corrida para que seja mais fácil de ver e entender o programa -->
 
+    <!-- essa é a parte do cadastro -->
     <h4>Cadastro</h4>
     <span>Insira o nome do cavalo que deseja cadastrar:</span>
     <input type="text" id="ipt_nomeCavalo"> <br>
     <button onclick="cadastrar()">Cadastrar cavalo</button>
     <div id="div_msg1"></div>
 
-
+<!-- essa é a parte de configurar como o usuário deseja que a corrida seja -->
     <h4>Corrida</h4>
     <span>Insira a quantidade de voltas que o turfe terá:</span>
     <input type="text" id="ipt_qtdVoltas"> <br>
@@ -48,10 +50,13 @@
         let qtdVoltas = Number(ipt_qtdVoltas.value)
         let qtdCavalos = Number(ipt_qtdCavalos.value)
         let msg = ''
-        let primeiroLugar = listaCavalos[0].tempoAcumulado
-        let segundoLugar = listaCavalos[0].tempoAcumulado
-        let terceiroLugar = listaCavalos[0].tempoAcumulado
+        // variáveis para que possamos validar o pódio
+        let primeiroLugar = participantes[0].tempoAcumulado
+        let segundoLugar = participantes[0].tempoAcumulado
+        let terceiroLugar = participantes[0].tempoAcumulado
 
+
+        // validações para que o código rode corretamente
         if (qtdVoltas <= 0){
             alert('Insira um número válido de voltas!')
         } else if (qtdCavalos < 2){
@@ -60,7 +65,8 @@
             alert('O turfe deve ter no máximo dois cavalos!')
         } else if (listaCavalos.length < qtdCavalos){
             alert(`Você adicionou apenas ${listaCavalos.length} cavalos. Adicione mais cavalos!`)
-        } else {
+        } // quando está tudo certinho, o programa começa a rodar aqui
+        else {
             let participantes = []
             // zerar tempo dos cavalos
             for (let i = 0; i < listaCavalos.length; i++){
@@ -71,13 +77,18 @@
                 participantes.push(listaCavalos[i])
             }
             // esse eh o for enorme eh o for da corrida
+
+            // esse primeiro for conta as voltas, ele tem q vim 1º p/ q o numero aleatorio seja adicionado
+            // de acordo com as voltas
             for (let volta = 1; volta < qtdVoltas; volta++){
                 msg += `<b>Volta ${volta}</b> <br>`
 
+                // aqui ele roda toda a lista de participantes para adicionar ao cavalo o tempo sorteado
+                // ele faz isso por volta, 1º o programa conta a volta > 2º adiciona a cada cavalo o tempo sorteado
                 for (let i = 0; i < participantes.length; i ++){
                 let tempo = Number((7 + Math.random() * 2).toFixed(2));
                 participantes[i].tempoAcumulado += tempo
-                msg += `${participantes[i].nome} - ${tempo} - ${participantes[i].tempoAcumulado}`
+                msg += `${participantes[i].nome} - ${tempo} - ${participantes[i].tempoAcumulado.toFixed(2)}`
 
 
                 // pra manter a formatacao da msg igual a parte 1, esse if eh pra adicionar o hifen a msg!
@@ -86,14 +97,28 @@
                 if (participantes.length - 1){
                 msg += ` - `
                 }
-
             }
 
             // adicionar quebra de linha ao terminar o loop da volta
-            msg += `<br> <br>`
-
-                
+            msg += `<br> <br>`                
             }
+
+            // aqui eh a nossa validação do pódio: ela percorre a lista toda de participantes e compara
+            // o tempo acumulado de cada cavalo ao numero q ta atualmente na variavel de 1º, 2º e 3º lugar
+
+            for (let i = 0; i < participantes.length; i++){
+                if (participantes[i].tempoAcumulado < primeiroLugar){
+                    primeiroLugar = participantes[i].tempoAcumulado;
+                    msg += `<b>Primeiro lugar: ${participantes[i].nome}</b> <br>`
+                } else if (participantes[i].tempoAcumulado < segundoLugar){
+                    segundoLugar = participantes[i].tempoAcumulado;
+                    msg += `<b>Segundo lugar: ${participantes[i].nome}</b> <br>`
+                } else if (participantes[i].tempoAcumulado < terceiroLugar){
+                    terceiroLugar = participantes[i].tempoAcumulado;
+                    msg += `<b>Terceiro lugar: ${participantes[i].nome}</b> <br>`
+                }
+            }
+
 
             div_msg2.innerHTML = `${msg}`
 
