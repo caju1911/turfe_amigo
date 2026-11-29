@@ -48,9 +48,9 @@
         let qtdVoltas = Number(ipt_qtdVoltas.value)
         let qtdCavalos = Number(ipt_qtdCavalos.value)
         let msg = ''
-        let primeiroLugar = 0
-        let segundoLugar = 0
-        let terceiroLugar = 0
+        let primeiroLugar = listaCavalos[0].tempoAcumulado
+        let segundoLugar = listaCavalos[0].tempoAcumulado
+        let terceiroLugar = listaCavalos[0].tempoAcumulado
 
         if (qtdVoltas <= 0){
             alert('Insira um número válido de voltas!')
@@ -62,10 +62,35 @@
             alert(`Você adicionou apenas ${listaCavalos.length} cavalos. Adicione mais cavalos!`)
         } else {
             let participantes = []
-
+            // zerar tempo dos cavalos
+            for (let i = 0; i < listaCavalos.length; i++){
+                listaCavalos[i].tempoAcumulado = 0;
+            }
+            // adicionar cavalos aos participantes
             for (let i = 0; i < qtdCavalos; i++){
                 participantes.push(listaCavalos[i])
             }
+            // esse eh o for enorme eh o for da corrida
+            for (let volta = 1; volta < qtdVoltas; volta++){
+
+                msg += `<b>Volta ${i}</b> <br>`
+                let tempo = Math.round((7 + Math.random() * 2) * 100) / 100;
+                participantes[i].tempoAcumulado += tempo
+                msg += `${participantes[i].nome} - ${tempo} - ${participantes[i].tempoAcumulado}`
+
+                // pra manter a formatacao da msg igual a parte 1, esse if eh pra adicionar o hifen a msg!
+                // enquanto nao chegar ao ultimo, ele vai adicionar o hifen na msg
+
+                if (participantes.length - 1){
+                msg += ` - `
+                }
+
+            }
+
+
+
+
+
         }
     }
 </script>
