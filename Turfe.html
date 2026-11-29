@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turfe</title>
+</head>
+<body>
+    <h3>Turfe</h3>
+
+    <h4>Cadastro</h4>
+    <span>Insira o nome do cavalo que deseja cadastrar:</span>
+    <input type="text" id="ipt_nomeCavalo"> <br>
+    <button onclick="cadastrar()">Cadastrar cavalo</button>
+    <div id="div_msg1"></div>
+
+
+    <h4>Corrida</h4>
+    <span>Insira a quantidade de voltas que o turfe terá:</span>
+    <input type="text" id="ipt_qtdVoltas"> <br>
+    <span>Insira quantos cavalos participarão da corrida:</span>
+    <input type="text" id="ipt_qtdCavalos"> <br>
+    <button onclick="iniciar()">Dar a largada</button>
+    <div id="div_msg2"></div>
+    
+</body>
+</html>
+<script>
+    let listaCavalos = []
+
+    function cadastrar(){
+        let nome = ipt_nomeCavalo.value
+
+        if (listaCavalos.length >= 6){
+            alert('Número máximo de cavalos atingido!')
+        } else {
+            let cavalo = {
+                nome: nome,
+                tempoAcumulado: 0
+            }
+            listaCavalos.push(cavalo)
+            div_msg1.innerHTML = `Cavalo adicionado com sucesso! <br>
+            Total de cavalos adicionados: ${listaCavalos.length}`
+        }
+    }
+
+    function iniciar(){
+        let qtdVoltas = Number(ipt_qtdVoltas.value)
+        let qtdCavalos = Number(ipt_qtdCavalos.value)
+        let msg = ''
+        let primeiroLugar = 0
+        let segundoLugar = 0
+        let terceiroLugar = 0
+
+        if (qtdVoltas <= 0){
+            alert('Insira um número válido de voltas!')
+        } else if (qtdCavalos < 2){
+            alert('O turfe deve ter no mínimo dois cavalos!')
+        } else if (qtdCavalos > 6){
+            alert('O turfe deve ter no máximo dois cavalos!')
+        } else if (listaCavalos.length < qtdCavalos){
+            alert(`Você adicionou apenas ${listaCavalos.length} cavalos. Adicione mais cavalos!`)
+        } else {
+            let participantes = []
+
+            for (let i = 0; i < qtdCavalos; i++){
+                participantes.push(listaCavalos[i])
+            }
+        }
+    }
+</script>
