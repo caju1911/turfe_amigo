@@ -72,11 +72,13 @@
             }
             // esse eh o for enorme eh o for da corrida
             for (let volta = 1; volta < qtdVoltas; volta++){
+                msg += `<b>Volta ${volta}</b> <br>`
 
-                msg += `<b>Volta ${i}</b> <br>`
+                for (let i = 0; i < participantes.length; i ++){
                 let tempo = Math.round((7 + Math.random() * 2) * 100) / 100;
                 participantes[i].tempoAcumulado += tempo
                 msg += `${participantes[i].nome} - ${tempo} - ${participantes[i].tempoAcumulado}`
+
 
                 // pra manter a formatacao da msg igual a parte 1, esse if eh pra adicionar o hifen a msg!
                 // enquanto nao chegar ao ultimo, ele vai adicionar o hifen na msg
@@ -87,9 +89,13 @@
 
             }
 
+            // adicionar quebra de linha ao terminar o loop da volta
+            msg += `<br> <br>`
 
+                
+            }
 
-
+            div_msg2.innerHTML = `${msg}`
 
         }
     }
