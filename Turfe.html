@@ -75,7 +75,7 @@
                 msg += `<b>Volta ${volta}</b> <br>`
 
                 for (let i = 0; i < participantes.length; i ++){
-                let tempo = Math.round((7 + Math.random() * 2) * 100) / 100;
+                let tempo = Number((7 + Math.random() * 2).toFixed(1));
                 participantes[i].tempoAcumulado += tempo
                 msg += `${participantes[i].nome} - ${tempo} - ${participantes[i].tempoAcumulado}`
 
