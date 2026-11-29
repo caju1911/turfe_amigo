@@ -114,6 +114,8 @@
 
             for (let i = 0; i < participantes.length; i++){
 
+            // nós temos que "empurrar" pra baixo no primeiro e segundo lugar,
+            // para garantir que todos estejam preenchidos!
             if (participantes[i].tempoAcumulado < primeiroTempo){
                 terceiroLugar = segundoLugar
                 terceiroTempo = segundoTempo
