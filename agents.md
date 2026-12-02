@@ -57,3 +57,11 @@ Distribua esses prêmios nas fatias da roleta:
 - [ ] A roleta só é desbloqueada se o cavalo apostado vencer.
 - [ ] A roleta gira suavemente via CSS e exibe o prêmio correto com base no ângulo sorteado no JavaScript.
 - [ ] Toda a identidade visual (cores, roleta, pódio) remete ao programa "Bom Dia e Companhia".
+
+## 7. Metodologia de Trabalho e Validação
+- **Autonomia Técnica:** Você tem total liberdade para escrever o código, criar a estrutura de arquivos e resolver problemas de lógica sem pedir permissão a cada passo.
+- **Validação por Milestones:** Não faça micro-perguntas (ex: "qual a cor do botão?"). Em vez disso, desenvolva em blocos lógicos e pare para validação apenas nos seguintes momentos:
+    1. **Milestone 1:** Estrutura visual base (Pista, botões e área dos cavalos).
+    2. **Milestone 2:** Lógica de corrida funcionando (Sorteio de tempos, aposta e cálculo de líder).
+    3. **Milestone 3:** Tela de pódio e a Roleta (Giro e resultado).
+- **Resolução de Erros:** Se você encontrar um erro de código (ex: um loop infinito), tente corrigir sozinho pelo menos duas vezes antes de pedir ajuda ao usuário. Mostre no chat o que tentou fazer.
