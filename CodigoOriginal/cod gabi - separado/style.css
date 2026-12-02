@@ -1,0 +1,352 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
+    color: #1d2b53;
+    background: #ffd23f;
+    background-image:
+        radial-gradient(circle at 10% 20%, #ff6b6b 0 40px, transparent 41px),
+        radial-gradient(circle at 90% 15%, #4ecdc4 0 60px, transparent 61px),
+        radial-gradient(circle at 80% 85%, #ff9f1c 0 50px, transparent 51px),
+        radial-gradient(circle at 15% 90%, #5f6cff 0 45px, transparent 46px);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+header {
+    text-align: center;
+    padding: 24px 10px 10px;
+}
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 #e63946, 6px 6px 0 #1d2b53;
+    letter-spacing: 2px;
+}
+header .sub {
+    display: inline-block;
+    margin-top: 8px;
+    background: #e63946;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 #1d2b53;
+}
+.caixa {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #fff;
+    border: 4px solid #1d2b53;
+    border-radius: 24px;
+    padding: 20px 26px;
+    box-shadow: 8px 8px 0 #1d2b53;
+}
+.centro { text-align: center; }
+h2 { margin-top: 0; color: #e63946; }
+label { font-weight: 600; display: block; margin: 10px 0 4px; }
+input, select {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border: 3px solid #1d2b53;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 320px;
+}
+.linha { display: flex; gap: 20px; flex-wrap: wrap; }
+button {
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: #4ecdc4;
+    color: #1d2b53;
+    border: 3px solid #1d2b53;
+    border-radius: 40px;
+    padding: 10px 26px;
+    margin-top: 16px;
+    box-shadow: 4px 4px 0 #1d2b53;
+    transition: transform .1s;
+}
+button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1d2b53; }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1d2b53; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.btn-vermelho { background: #e63946; color: #fff; }
+.btn-amarelo { background: #ffd23f; }
+.erro { color: #e63946; font-weight: 600; min-height: 1.2em; }
+.escondido { display: none !important; }
+
+/* ---------- Cor de cada cavalo ---------- */
+.cor-0 { background: #fbd5d8; }
+.cor-1 { background: #d9dcff; }
+.cor-2 { background: #ffe7c7; }
+.cor-3 { background: #e9dcfa; }
+.cor-4 { background: #c9f0fe; }
+.cor-5 { background: #fcd6ee; }
+
+/* ---------- Pista ---------- */
+.pista {
+    background: #6ab04c;
+    border: 4px solid #1d2b53;
+    border-radius: 16px;
+    padding: 8px 0;
+    position: relative;
+    overflow: hidden;
+}
+.raia {
+    position: relative;
+    height: 46px;
+    border-bottom: 2px dashed rgba(255,255,255,.6);
+}
+.raia .nome-raia {
+    position: absolute;
+    left: 8px; top: 12px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.chegada {
+    position: absolute;
+    right: 40px; top: 0; bottom: 0;
+    width: 10px;
+    background: repeating-linear-gradient(#fff 0 8px, #1d2b53 8px 16px);
+}
+.cavalinho {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    font-size: 2.2rem;
+    transform: scaleX(-1);
+    transition: left .8s ease-out;
+}
+/* posição do cavalo na pista (de 5 em 5%) */
+.pos-0  { left: 0; }
+.pos-1  { left: 5%; }
+.pos-2  { left: 10%; }
+.pos-3  { left: 15%; }
+.pos-4  { left: 20%; }
+.pos-5  { left: 25%; }
+.pos-6  { left: 30%; }
+.pos-7  { left: 35%; }
+.pos-8  { left: 40%; }
+.pos-9  { left: 45%; }
+.pos-10 { left: 50%; }
+.pos-11 { left: 55%; }
+.pos-12 { left: 60%; }
+.pos-13 { left: 65%; }
+.pos-14 { left: 70%; }
+.pos-15 { left: 75%; }
+.pos-16 { left: 80%; }
+.pos-17 { left: 85%; }
+
+/* ---------- Voltas ---------- */
+.volta {
+    border: 3px solid #1d2b53;
+    border-radius: 16px;
+    margin: 14px 0;
+    overflow: hidden;
+    animation: entrar .5s ease-out;
+}
+@keyframes entrar {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+}
+.volta-titulo {
+    background: #5f6cff;
+    color: #fff;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.volta table { width: 100%; border-collapse: collapse; }
+.volta td, .volta th { padding: 6px 12px; text-align: left; }
+.volta tr:nth-child(even) { background: #f3f4ff; }
+.volta .lider-linha { background: #fff4c2 !important; font-weight: 700; }
+.volta-lider {
+    background: #ffd23f;
+    padding: 8px 14px;
+    font-weight: 600;
+    border-top: 3px solid #1d2b53;
+}
+
+/* ---------- Pódio ---------- */
+.podio {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.degrau { text-align: center; width: 160px; }
+.degrau .bloco {
+    border: 3px solid #1d2b53;
+    border-radius: 12px 12px 0 0;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ouro .bloco   { background: #f9c80e; height: 140px; color: #1d2b53; }
+.prata         { order: -1; } /* o 2º lugar fica à esquerda do 1º */
+.prata .bloco  { background: #a5b1c2; height: 100px; }
+.bronze .bloco { background: #cd7f32; height: 70px; }
+.degrau .nome  { font-weight: 700; font-size: 1.1rem; }
+.degrau .tempo { font-size: .9rem; }
+
+/* ---------- Encerramento ---------- */
+.cartoes { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.cartao {
+    flex: 1 1 240px;
+    max-width: 280px;
+    border: 4px solid #1d2b53;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: center;
+}
+.cartao .cavalo-grande { font-size: 5rem; }
+.cartao h3 { margin: 6px 0; }
+.cartao ul { list-style: none; padding: 0; margin: 0; text-align: left; font-size: .95rem; max-height: 220px; overflow-y: auto; }
+.cartao li { padding: 3px 6px; border-bottom: 1px dashed #c9cbe8; }
+.campeao {
+    background: linear-gradient(160deg, #fff4c2, #ffd23f);
+    transform: scale(1.06);
+    order: -1;
+    animation: brilho 1.6s ease-in-out infinite alternate;
+}
+@keyframes brilho {
+    from { box-shadow: 0 0 0 6px #f9c80e, 0 0 10px 6px rgba(249,200,14,.4); }
+    to   { box-shadow: 0 0 0 6px #f9c80e, 0 0 40px 16px rgba(249,200,14,.9); }
+}
+.coroa { font-size: 2.6rem; animation: pular 1s ease-in-out infinite alternate; display: inline-block; }
+@keyframes pular { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-8px) rotate(8deg); } }
+.aposta-resultado {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 3px dashed #1d2b53;
+}
+.ganhou-aposta { background: #d4f8e8; }
+.perdeu-aposta { background: #ffe0e0; }
+
+/* ---------- Janelas (roleta e prêmio) ---------- */
+.fundo-modal {
+    position: fixed; inset: 0;
+    background: rgba(29, 43, 83, .85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 10px;
+}
+.modal {
+    background: #fff;
+    border: 5px solid #1d2b53;
+    border-radius: 28px;
+    padding: 20px 30px 26px;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    animation: entrar .4s ease-out;
+}
+.modal h2 { font-size: 1.8rem; margin-bottom: 6px; }
+.parabens {
+    font-size: 2.4rem;
+    color: #e63946;
+    text-shadow: 2px 2px 0 #ffd23f, 4px 4px 0 #1d2b53;
+    margin: 0;
+}
+.premio-emoji {
+    font-size: 7rem;
+    animation: premioEntra .8s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes premioEntra { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+
+/* ---------- Roleta ---------- */
+.roleta-area { position: relative; width: 300px; margin: 20px auto 0; }
+.seta {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #e63946;
+    z-index: 2;
+}
+.seta.tremendo { animation: tremer .1s linear infinite; }
+@keyframes tremer { 0%,100% { transform: translateX(-50%) rotate(-6deg); } 50% { transform: translateX(-50%) rotate(6deg); } }
+.roleta {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 8px solid #1d2b53;
+    background: conic-gradient(
+        #1d3fbb 0deg 60deg,
+        #2a9d8f 60deg 120deg,
+        #ff7b00 120deg 180deg,
+        #ff4fa3 180deg 240deg,
+        #e63946 240deg 300deg,
+        #9b5de5 300deg 360deg);
+    transition: transform 6s cubic-bezier(.12, .7, .1, 1);
+}
+.roleta span {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    padding-top: 22px;
+    font-size: 2.2rem;
+}
+/* cada emoji vai para o meio da sua fatia */
+.fatia-0 { transform: rotate(30deg); }
+.fatia-1 { transform: rotate(90deg); }
+.fatia-2 { transform: rotate(150deg); }
+.fatia-3 { transform: rotate(210deg); }
+.fatia-4 { transform: rotate(270deg); }
+.fatia-5 { transform: rotate(330deg); }
+/* 7 voltas completas, parando com a fatia sorteada embaixo da seta */
+.gira-0 { transform: rotate(2490deg); }
+.gira-1 { transform: rotate(2430deg); }
+.gira-2 { transform: rotate(2370deg); }
+.gira-3 { transform: rotate(2310deg); }
+.gira-4 { transform: rotate(2250deg); }
+.gira-5 { transform: rotate(2190deg); }
+
+/* ---------- Confete ---------- */
+.confete i {
+    position: fixed;
+    top: -20px;
+    left: 50%;
+    width: 12px;
+    height: 18px;
+    z-index: 100;
+    pointer-events: none;
+    background: #e63946;
+    animation: cair 3s linear forwards;
+}
+@keyframes cair { to { transform: translateY(110vh) rotate(720deg); } }
+.confete i:nth-child(6n+2) { background: #ffd23f; }
+.confete i:nth-child(6n+3) { background: #4ecdc4; border-radius: 50%; }
+.confete i:nth-child(6n+4) { background: #5f6cff; }
+.confete i:nth-child(6n+5) { background: #ff9f1c; border-radius: 50%; }
+.confete i:nth-child(6n)   { background: #f15bb5; }
+.confete i:nth-child(10n+1) { left: 3%; }
+.confete i:nth-child(10n+2) { left: 13%; }
+.confete i:nth-child(10n+3) { left: 23%; }
+.confete i:nth-child(10n+4) { left: 33%; }
+.confete i:nth-child(10n+5) { left: 43%; }
+.confete i:nth-child(10n+6) { left: 53%; }
+.confete i:nth-child(10n+7) { left: 63%; }
+.confete i:nth-child(10n+8) { left: 73%; }
+.confete i:nth-child(10n+9) { left: 83%; }
+.confete i:nth-child(10n)   { left: 93%; }
+.confete i:nth-child(3n+2) { animation-duration: 4s; }
+.confete i:nth-child(3n)   { animation-duration: 5s; }
+.confete i:nth-child(4n+2) { animation-delay: .4s; }
+.confete i:nth-child(4n+3) { animation-delay: .8s; }
+.confete i:nth-child(4n)   { animation-delay: 1.2s; }

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turfe Amigo - Bom Dia & Cia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🐎 Turfe Amigo 🐎</h1>
+        <div class="sub">Edição especial Bom Dia &amp; Cia ☀️</div>
+    </header>
+
+    <!-- TELA 1: CONFIGURAÇÃO -->
+    <section class="caixa" id="sec_config">
+        <h2>1. Monte o seu turfe</h2>
+        <div class="linha">
+            <div>
+                <label for="ipt_qtdCavalos">Quantidade de cavalos (2 a 6):</label>
+                <input type="number" id="ipt_qtdCavalos" min="2" max="6" value="3">
+            </div>
+            <div>
+                <label for="ipt_nVoltas">Quantidade de voltas:</label>
+                <input type="number" id="ipt_nVoltas" min="1" value="7">
+            </div>
+        </div>
+        <button onclick="criarCampos()">Continuar ➜</button>
+        <p class="erro" id="p_erroConfig"></p>
+
+        <div id="div_cadastro" class="escondido">
+            <h2>2. Dê um nome para cada cavalo</h2>
+            <div id="div_nomes"></div>
+
+            <h2>3. Faça a sua aposta! 💰</h2>
+            <p>Se o seu cavalo for o <b>campeão</b>, você ganha uma chance de girar a <b>Roleta do Bom Dia &amp; Cia</b>!</p>
+            <select id="sel_aposta"></select>
+            <br>
+            <button class="btn-vermelho" onclick="darLargada()">🏁 Dar a Largada</button>
+        </div>
+    </section>
+
+    <!-- TELA 2: CORRIDA -->
+    <section class="caixa escondido" id="sec_corrida">
+        <h2 id="h2_statusCorrida">E foi dada a largada!</h2>
+        <p>Sua aposta: <b id="b_aposta"></b></p>
+        <div class="pista" id="div_pista"></div>
+
+        <div id="div_voltas"></div>
+
+        <div id="div_podio" class="escondido">
+            <h2>🏆 Pódio</h2>
+            <div class="podio" id="div_degraus"></div>
+            <div class="centro">
+                <button class="btn-amarelo" onclick="mostrarEncerramento()">✨ Ver o grande encerramento</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TELA 3: ENCERRAMENTO -->
+    <section class="caixa escondido" id="sec_encerramento">
+        <h2 class="centro">🎉 Grande Final do Turfe Amigo 🎉</h2>
+        <p class="centro">Os campeões e todas as suas voltas (da última para a primeira):</p>
+        <div class="cartoes" id="div_cartoes"></div>
+        <div id="div_resultadoAposta"></div>
+        <div class="centro">
+            <button onclick="location.reload()">🔄 Nova corrida</button>
+        </div>
+    </section>
+
+    <!-- ROLETA -->
+    <div class="fundo-modal escondido" id="div_modalRoleta">
+        <div class="modal">
+            <h2>☀️ Roleta do Bom Dia &amp; Cia ☀️</h2>
+            <p>Gire e descubra o seu prêmio!</p>
+            <div class="roleta-area">
+                <div class="seta" id="div_seta"></div>
+                <div class="roleta" id="div_roleta">
+                    <span class="fatia-0">🎮</span>
+                    <span class="fatia-1">💵</span>
+                    <span class="fatia-2">🏎️</span>
+                    <span class="fatia-3">🏠</span>
+                    <span class="fatia-4">🚲</span>
+                    <span class="fatia-5">📱</span>
+                </div>
+            </div>
+            <button class="btn-vermelho" id="btn_girar" onclick="girarRoleta()">🎡 GIRAR!</button>
+        </div>
+    </div>
+
+    <!-- PRÊMIO -->
+    <div class="fundo-modal escondido" id="div_modalPremio">
+        <div class="modal">
+            <p class="parabens">PARABÉNS!</p>
+            <h2 id="h2_premio"></h2>
+            <div class="premio-emoji" id="div_premioEmoji"></div>
+            <button onclick="fecharPremio()">Oba! 🥳</button>
+        </div>
+    </div>
+
+    <div class="confete" id="div_confete"></div>
+
+<script>
+    let listaCavalo = [];
+    let voltas = 0;
+    let voltaAtual = 0;
+    let aposta = 0;
+    let timer;
+
+    // mesma ordem das fatias da roleta
+    let premios = [
+        { nome: 'um PlayStation', emoji: '🎮' },
+        { nome: 'MIL REAIS', emoji: '💵' },
+        { nome: 'uma Pista da Hot Wheels', emoji: '🏎️' },
+        { nome: 'a Casa da Barbie', emoji: '🏠' },
+        { nome: 'uma Bicicleta', emoji: '🚲' },
+        { nome: 'um Tablet', emoji: '📱' }
+    ];
+
+    function formatar(numero) {
+        return numero.toFixed(2).replace('.', ',');
+    }
+
+    // sorteia um tempo entre 7,0 e 9,0
+    function sortearTempo() {
+        return Math.round((Math.random() * 2 + 7) * 10) / 10;
+    }
+
+    // cavalos do mais rápido para o mais lento
+    function classificacao() {
+        return listaCavalo.slice().sort((a, b) => a.total - b.total);
+    }
+
+    function nomeDoCavalo(i) {
+        let nome = document.getElementById('ipt_nome' + i).value.trim();
+        if (nome == '') nome = 'Cavalo ' + (i + 1);
+        return nome;
+    }
+
+    // ---------- CONFIGURAÇÃO ----------
+    function criarCampos() {
+        let qtd = Number(ipt_qtdCavalos.value);
+        let nVoltas = Number(ipt_nVoltas.value);
+
+        if (qtd < 2 || qtd > 6) {
+            p_erroConfig.innerHTML = 'A quantidade de cavalos precisa ser de 2 a 6.';
+            return;
+        }
+        if (nVoltas < 1) {
+            p_erroConfig.innerHTML = 'A quantidade de voltas precisa ser maior que zero.';
+            return;
+        }
+        p_erroConfig.innerHTML = '';
+
+        let campos = '';
+        for (let i = 0; i < qtd; i++) {
+            campos += `<label>Cavalo ${i + 1}:</label>
+                       <input type="text" id="ipt_nome${i}" placeholder="Ex: Relâmpago" oninput="atualizarAposta()">`;
+        }
+        div_nomes.innerHTML = campos;
+        div_cadastro.classList.remove('escondido');
+        atualizarAposta();
+    }
+
+    function atualizarAposta() {
+        let qtd = Number(ipt_qtdCavalos.value);
+        let escolhido = sel_aposta.value;
+        let opcoes = '';
+        for (let i = 0; i < qtd; i++) {
+            opcoes += `<option value="${i}">${nomeDoCavalo(i)}</option>`;
+        }
+        sel_aposta.innerHTML = opcoes;
+        if (escolhido != '') sel_aposta.value = escolhido;
+    }
+
+    // ---------- CORRIDA ----------
+    function darLargada() {
+        let qtd = Number(ipt_qtdCavalos.value);
+        voltas = Number(ipt_nVoltas.value);
+
+        for (let i = 0; i < qtd; i++) {
+            listaCavalo.push({ numero: i, nome: nomeDoCavalo(i), total: 0, tempos: [], acumulados: [] });
+        }
+
+        aposta = Number(sel_aposta.value);
+        b_aposta.innerHTML = listaCavalo[aposta].nome;
+
+        sec_config.classList.add('escondido');
+        sec_corrida.classList.remove('escondido');
+
+        let pista = '';
+        for (let i = 0; i < qtd; i++) {
+            pista += `<div class="raia cor-${i}">
+                          <span class="nome-raia">${listaCavalo[i].nome}</span>
+                          <div class="cavalinho pos-0" id="cav_${i}">🏇</div>
+                      </div>`;
+        }
+        div_pista.innerHTML = pista + '<div class="chegada"></div>';
+
+        timer = setInterval(correrVolta, 1300);
+    }
+
+    function correrVolta() {
+        voltaAtual++;
+
+        for (let i = 0; i < listaCavalo.length; i++) {
+            let cavalo = listaCavalo[i];
+            let tempo = sortearTempo();
+            cavalo.total = Math.round((cavalo.total + tempo) * 10) / 10;
+            cavalo.tempos.push(tempo);
+            cavalo.acumulados.push(cavalo.total);
+        }
+
+        mostrarVolta();
+        moverCavalos();
+
+        if (voltaAtual == voltas) {
+            clearInterval(timer);
+            h2_statusCorrida.innerHTML = '🏁 Fim da corrida!';
+            setTimeout(mostrarPodio, 900);
+        } else {
+            h2_statusCorrida.innerHTML = `Correndo... volta ${voltaAtual} de ${voltas}`;
+        }
+    }
+
+    function mostrarVolta() {
+        let ranking = classificacao();
+        let lider = ranking[0];
+        let segundo = ranking[1];
+        let diferenca = segundo.total - lider.total;
+
+        let linhas = '';
+        for (let p = 0; p < ranking.length; p++) {
+            let c = ranking[p];
+            if (p == 0) {
+                linhas += `<tr class="lider-linha"><td>1º</td><td>👑 ${c.nome}</td>`;
+            } else {
+                linhas += `<tr><td>${p + 1}º</td><td>${c.nome}</td>`;
+            }
+            linhas += `<td>${formatar(c.tempos[voltaAtual - 1])}</td><td>${formatar(c.total)}</td></tr>`;
+        }
+
+        let textoLider;
+        if (diferenca == 0) {
+            textoLider = `🤝 Empate na liderança entre <b>${lider.nome}</b> e <b>${segundo.nome}</b>!`;
+        } else {
+            textoLider = `🏆 <b>${lider.nome}</b> está ganhando, com <b>${formatar(diferenca)}s</b> de vantagem sobre <b>${segundo.nome}</b>`;
+        }
+
+        // a volta mais nova aparece em cima
+        div_voltas.innerHTML = `
+            <div class="volta">
+                <div class="volta-titulo">Volta ${voltaAtual}</div>
+                <table>
+                    <tr><th>Pos.</th><th>Cavalo</th><th>Tempo da volta</th><th>Tempo acumulado</th></tr>
+                    ${linhas}
+                </table>
+                <div class="volta-lider">${textoLider}</div>
+            </div>` + div_voltas.innerHTML;
+    }
+
+    function moverCavalos() {
+        let melhor = classificacao()[0].total;
+
+        for (let i = 0; i < listaCavalo.length; i++) {
+            let atraso = listaCavalo[i].total - melhor;
+            // casa de 0 a 17 (cada casa é 5% da pista, ver .pos-N no CSS)
+            let casa = Math.round((voltaAtual / voltas) * 17 - atraso);
+            if (casa < 0) casa = 0;
+            document.getElementById('cav_' + i).className = 'cavalinho pos-' + casa;
+        }
+    }
+
+    function mostrarPodio() {
+        let ranking = classificacao();
+        let classes = ['ouro', 'prata', 'bronze'];
+        let html = '';
+
+        for (let p = 0; p < 3 && p < ranking.length; p++) {
+            html += `<div class="degrau ${classes[p]}">
+                         <div class="nome">${ranking[p].nome}</div>
+                         <div class="tempo">${formatar(ranking[p].total)}s</div>
+                         <div class="bloco">${p + 1}º</div>
+                     </div>`;
+        }
+        div_degraus.innerHTML = html;
+        div_podio.classList.remove('escondido');
+        div_podio.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ---------- ENCERRAMENTO ----------
+    function mostrarEncerramento() {
+        sec_corrida.classList.add('escondido');
+        sec_encerramento.classList.remove('escondido');
+        window.scrollTo(0, 0);
+
+        let ranking = classificacao();
+        let medalhas = ['🥇', '🥈', '🥉'];
+        let cartoes = '';
+
+        for (let p = 0; p < 3 && p < ranking.length; p++) {
+            let c = ranking[p];
+
+            let listaVoltas = '';
+            for (let v = c.tempos.length - 1; v >= 0; v--) {
+                listaVoltas += `<li>Volta ${v + 1} – ${formatar(c.tempos[v])} – ${formatar(c.acumulados[v])}</li>`;
+            }
+
+            let titulo = '';
+            let classeCampeao = '';
+            if (p == 0) {
+                titulo = '<div class="coroa">👑</div><h3>GRANDE CAMPEÃO!</h3>';
+                classeCampeao = 'campeao';
+            }
+
+            cartoes += `<div class="cartao cor-${c.numero} ${classeCampeao}">
+                            ${titulo}
+                            <div class="cavalo-grande">🐎</div>
+                            <h3>${medalhas[p]} ${p + 1}º lugar – ${c.nome}</h3>
+                            <p><b>Tempo total: ${formatar(c.total)}s</b></p>
+                            <ul>${listaVoltas}</ul>
+                        </div>`;
+        }
+        div_cartoes.innerHTML = cartoes;
+
+        let campeao = ranking[0];
+        if (campeao.numero == aposta) {
+            div_resultadoAposta.innerHTML = `
+                <div class="aposta-resultado ganhou-aposta">
+                    🎉 Você apostou em <b>${campeao.nome}</b> e ACERTOU! 🎉<br>
+                    Agora você pode girar a Roleta do Bom Dia &amp; Cia!<br>
+                    <button class="btn-vermelho" onclick="abrirRoleta()">🎡 Girar a Roleta</button>
+                </div>`;
+        } else {
+            div_resultadoAposta.innerHTML = `
+                <div class="aposta-resultado perdeu-aposta">
+                    😢 Você apostou em <b>${listaCavalo[aposta].nome}</b>, mas quem venceu foi <b>${campeao.nome}</b>.<br>
+                    Não foi dessa vez! Tente de novo numa nova corrida.
+                </div>`;
+        }
+        soltarConfete();
+    }
+
+    // ---------- ROLETA ----------
+    function abrirRoleta() {
+        div_modalRoleta.classList.remove('escondido');
+    }
+
+    function girarRoleta() {
+        btn_girar.disabled = true;
+        btn_girar.innerHTML = 'Girando...';
+        div_seta.classList.add('tremendo');
+
+        let sorteado = Math.floor(Math.random() * premios.length);
+        div_roleta.classList.add('gira-' + sorteado);
+
+        setTimeout(function () {
+            mostrarPremio(premios[sorteado]);
+        }, 6300);
+    }
+
+    function mostrarPremio(premio) {
+        div_modalRoleta.classList.add('escondido');
+        h2_premio.innerHTML = `Você ganhou ${premio.nome}!`;
+        div_premioEmoji.innerHTML = premio.emoji;
+        div_modalPremio.classList.remove('escondido');
+
+        div_resultadoAposta.innerHTML = `
+            <div class="aposta-resultado ganhou-aposta">
+                🎁 Seu prêmio na Roleta do Bom Dia &amp; Cia: <b>${premio.emoji} ${premio.nome}</b>!
+            </div>`;
+        soltarConfete();
+    }
+
+    function fecharPremio() {
+        div_modalPremio.classList.add('escondido');
+    }
+
+    function soltarConfete() {
+        let pedacos = '';
+        for (let i = 0; i < 60; i++) {
+            pedacos += '<i></i>';
+        }
+        div_confete.innerHTML = pedacos;
+    }
+</script>
+</body>
+</html>
