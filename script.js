@@ -510,11 +510,34 @@ function revelarPremio(indice) {
     div_premio.classList.add('ganhou')
 }
 
+// ---------- 7. JOGAR DE NOVO ----------
+
+// Limpa a tela da corrida anterior e volta para a aposta.
+// Os cavalos cadastrados e as quantidades digitadas continuam; só a aposta precisa ser refeita.
+function jogarDeNovo() {
+    if (corridaEmAndamento || roletaGirando) return   // espera a roleta parar
+
+    esconder(sec_podio)
+    esconder(sec_roleta)
+    esconder(pista)
+    esconder(div_lider)
+    esconder(btn_encerrar)
+    resetarRoleta()
+
+    document.querySelectorAll('input[name="aposta"]').forEach(r => r.checked = false)
+    apostaId = null
+    acertouAposta = false
+
+    mostrarMensagem(div_msg2, 'Nova rodada! Faça sua aposta e dê a largada! 🚦', 'ok')
+    el('sec_aposta').scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 // ---------- ligando os botões ----------
 btn_cadastrar.addEventListener('click', cadastrar)
 btn_largada.addEventListener('click', iniciar)
 btn_encerrar.addEventListener('click', encerrar)
 btn_roleta.addEventListener('click', girarRoleta)
+el('btn_jogar_dnv').addEventListener('click', jogarDeNovo)
 ipt_nomeCavalo.addEventListener('keydown', e => { if (e.key === 'Enter') cadastrar() })
 ipt_qtdCavalos.addEventListener('input', () => { if (!corridaEmAndamento) renderApostas() })
 
