@@ -417,21 +417,36 @@ main { max-width: 1040px; margin: 0 auto; }
 
 .raia {
     display: grid;
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 96px 1fr;
     height: var(--raia-h);
     border-bottom: 6px solid var(--amarelo);     /* linha amarela horizontal */
 }
 .raia:last-child { border-bottom: 0; }
 
+/* aba da esquerda: colocação atual (medalha + 1º, 2º...) e nome do cavalo */
 .raia-num {
-    display: grid;
-    place-items: center;
-    font-size: 1.5rem;
-    font-weight: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    padding: 2px 4px;
     color: var(--tinta);
-    background: radial-gradient(circle at 35% 30%, #fff 0 20%, #ffe97a 60%, var(--amarelo-esc));
+    background: linear-gradient(#ffffff, #dcecff);
     border-right: 4px solid var(--tinta);
 }
+.rank-medalha { font-size: 1.2rem; line-height: 1; min-height: 1.2rem; }
+.rank { font-size: 1.7rem; line-height: 1; font-weight: 900; }
+.rank-nome {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .78rem;
+    font-weight: 800;
+}
+.raia.lider .raia-num { background: radial-gradient(circle at 35% 30%, #fff 0 14%, #ffe36e 55%, var(--amarelo-esc)); }
 
 .faixa {
     position: relative;
@@ -792,8 +807,10 @@ main { max-width: 1040px; margin: 0 auto; }
     :root { --raia-h: 76px; --seg: 48px; }
     .painel { padding: 34px 12px 18px; }
     .faixa .cavalo { font-size: 10px; }
-    .raia { grid-template-columns: 32px 1fr; }
-    .raia-num { font-size: 1.1rem; }
+    .raia { grid-template-columns: 66px 1fr; }
+    .rank-medalha { font-size: 1rem; min-height: 1rem; }
+    .rank { font-size: 1.3rem; }
+    .rank-nome { font-size: .68rem; }
     .degrau-topo .cavalo { font-size: 8px; }
     .degrau { flex-basis: 33%; }
     .placa { font-size: .8rem; padding: 2px 6px; }
@@ -824,8 +841,6 @@ main { max-width: 1040px; margin: 0 auto; }
     font-weight: 700;
 }
 
-/* raia do líder ganha uma coroinha */
-.raia.lider .raia-num::after { content: "👑"; font-size: .9rem; line-height: 1; }
 
 .aposta input:disabled + .aposta-card { opacity: .85; cursor: not-allowed; }
 .aposta input:disabled:not(:checked) + .aposta-card { filter: grayscale(.6); opacity: .6; }

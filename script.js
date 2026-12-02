@@ -269,7 +269,11 @@ function iniciar() {
 function montarPista() {
     const raias = participantes.map((c, i) => `
         <div class="raia" id="raia_${c.id}">
-            <div class="raia-num">${i + 1}</div>
+            <div class="raia-num">
+                <span class="rank-medalha"></span>
+                <b class="rank">–</b>
+                <small class="rank-nome">${escapar(c.nome)}</small>
+            </div>
             <div class="faixa">
                 <div class="largada"></div><div class="chegada"></div>
                 ${cavaloHTML(c, 0).replace('class="cavalo"', 'class="cavalo galopando"')}
@@ -329,8 +333,14 @@ function calcularLiderVolta(volta, temposDaVolta) {
         `<span class="lid-volta">🔄 Volta <b>${volta}</b> de <b>${qtdVoltas}</b></span>` +
         `<span class="lid-texto">👑 Líder: <b>${escapar(lider.nome)}</b> - Vantagem: <b>${textoVantagem}</b></span>`
 
-    // destaca a raia do líder
-    participantes.forEach(c => el('raia_' + c.id).classList.toggle('lider', c.id === lider.id))
+    // mostra a colocação de cada cavalo na aba da raia (medalha + 1º, 2º...) e destaca o líder
+    const medalhas = ['🥇', '🥈', '🥉']
+    ranking.forEach((c, i) => {
+        const raia = el('raia_' + c.id)
+        raia.querySelector('.rank').textContent = (i + 1) + 'º'
+        raia.querySelector('.rank-medalha').textContent = medalhas[i] || ''
+        raia.classList.toggle('lider', i === 0)
+    })
 
     return { lider: lider, vantagem: vantagem }
 }
