@@ -807,3 +807,25 @@ main { max-width: 1040px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 10. Milestone 2: estados controlados pelo JavaScript ---------- */
+.oculto { display: none !important; }
+
+.mensagem.ok   { background: #e8f5e9; border-color: var(--verde-esc); }
+.mensagem.erro { background: #ffebee; border-color: var(--vermelho-esc); font-weight: 700; }
+
+.vazio {
+    grid-column: 1 / -1;
+    padding: 18px;
+    text-align: center;
+    background: #fff;
+    border: 3px dashed var(--tinta);
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+/* raia do líder ganha uma coroinha */
+.raia.lider .raia-num::after { content: "👑"; font-size: .9rem; line-height: 1; }
+
+.aposta input:disabled + .aposta-card { opacity: .85; cursor: not-allowed; }
+.aposta input:disabled:not(:checked) + .aposta-card { filter: grayscale(.6); opacity: .6; }

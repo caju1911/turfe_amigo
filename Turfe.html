@@ -9,21 +9,11 @@
 <body>
 
     <!-- ===================================================================
-         MILESTONE 1 — ESTRUTURA VISUAL BASE (só HTML + CSS, sem JavaScript)
-
-         Regra de ouro: nenhuma imagem externa. Cavalos, pista, roleta e
-         pódio são feitos só com HTML, CSS e emojis.
-
-         Como o JS ainda não existe, TODAS as telas aparecem abertas aqui
-         para você revisar o visual. No Milestone 2 o JavaScript passa a
-         mostrar/esconder cada parte (ex.: "Encerrar Turfe" só depois da
-         última volta). Os ids já estão no padrão do código original.
+         MILESTONE 2 — LÓGICA DA CORRIDA (script.js)
+         O HTML agora é preenchido pelo JavaScript: chips de cadastro, cartões
+         de aposta e raias da pista. Pódio e roleta continuam escondidos (classe
+         "oculto") até o Milestone 3. Nenhuma imagem externa.
          =================================================================== -->
-
-    <div class="aviso-preview">
-        🚧 <b>Prévia do Milestone 1</b> — as telas de pódio e roleta estão abertas só para revisão do visual.
-        Dica: dá para clicar nos cavalos da aposta, o destaque já funciona só com CSS!
-    </div>
 
     <header class="topo">
         <h1>Turfe do Bom Dia &amp; Companhia</h1>
@@ -47,16 +37,11 @@
             </div>
 
             <!-- cavalos já cadastrados (o JS vai preencher essa lista) -->
-            <ul class="chips" id="lista_cadastrados">
-                <li class="chip" style="--cor:#e53935">1 · Trovão</li>
-                <li class="chip" style="--cor:#1e88e5">2 · Relâmpago</li>
-                <li class="chip" style="--cor:#fb8c00">3 · Faísca</li>
-                <li class="chip" style="--cor:#8e24aa">4 · Pipoca</li>
-                <li class="chip" style="--cor:#ec407a">5 · Estrela</li>
-                <li class="chip" style="--cor:#cfd8dc">6 · Jujuba</li>
-            </ul>
-            <div id="div_msg1" class="mensagem">Cavalo adicionado com sucesso! Total de cavalos adicionados: 6</div>
+            <ul class="chips" id="lista_cadastrados"></ul>
+            <div id="div_msg1" class="mensagem">Cadastre de 2 a 6 cavalos para começar. 🐴</div>
 
+            <!-- Do cavalo, o usuário só edita o NOME (cor e número são fixos).
+                 Quantidade de voltas e de cavalos (2 a 6) também são digitadas por ele. -->
             <div class="grade-cfg">
                 <div class="campo">
                     <label for="ipt_qtdVoltas">Quantidade de voltas</label>
@@ -77,61 +62,7 @@
             <!-- Cada cartão é um <input type="radio">: o destaque de "selecionado"
                  funciona só com CSS (:checked). O id do cavalo fica no value. -->
             <div class="apostas" id="div_apostas">
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="1">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#e53935;--jaq:#ffd600"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>1</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Trovão</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="2">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#1e88e5;--jaq:#ffffff"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>2</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Relâmpago</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="3">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#fb8c00;--jaq:#3949ab"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>3</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Faísca</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="4">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#8e24aa;--jaq:#ffeb3b"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>4</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Pipoca</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="5">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#ec407a;--jaq:#00acc1"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>5</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Estrela</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
-                <label class="aposta">
-                    <input type="radio" name="aposta" value="6">
-                    <span class="aposta-card">
-                        <div class="cavalo" style="--cor:#eceff1;--jaq:#e53935"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>6</b></i><i class="jq"></i></div>
-                        <strong class="aposta-nome">Jujuba</strong>
-                        <span class="selo">🎟️ Aposta feita!</span>
-                    </span>
-                </label>
-
+                <!-- os cartões de aposta são criados pelo JavaScript -->
             </div>
         </section>
 
@@ -141,78 +72,24 @@
 
             <div class="botoes">
                 <button type="button" class="btn btn-verde" id="btn_largada">🚦 Dar a Largada</button>
-                <!-- só aparece depois da última volta (Milestone 2) -->
-                <button type="button" class="btn btn-vermelho" id="btn_encerrar">🏆 Encerrar Turfe</button>
+                <!-- só aparece depois da última volta -->
+                <button type="button" class="btn btn-vermelho oculto" id="btn_encerrar">🏆 Encerrar Turfe</button>
             </div>
 
             <!-- Painel de liderança: atualizado a cada volta (Milestone 2) -->
-            <div class="lideranca" id="div_lider">
-                <span class="lid-volta">🔄 Volta <b>3</b> de <b>5</b></span>
-                <span class="lid-texto">👑 Líder: <b>Trovão</b> - Vantagem: <b>0.21s</b></span>
+            <div class="lideranca oculto" id="div_lider">
+                
             </div>
 
-            <div class="pista" id="pista">
-                <div class="pista-topo">
-                    <span>🚦 LARGADA</span>
-                    <span>CHEGADA 🏁</span>
-                </div>
-
-                <!-- Cada raia: número + faixa. A posição do cavalo vem da variável
-                     --pos (0 = largada, 100 = chegada). O JS só muda esse número. -->
-                <div class="raia">
-                    <div class="raia-num">1</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#e53935;--jaq:#ffd600;--pos:62"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>1</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
-
-                <div class="raia">
-                    <div class="raia-num">2</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#1e88e5;--jaq:#ffffff;--pos:57"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>2</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
-
-                <div class="raia">
-                    <div class="raia-num">3</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#fb8c00;--jaq:#3949ab;--pos:41"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>3</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
-
-                <div class="raia">
-                    <div class="raia-num">4</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#8e24aa;--jaq:#ffeb3b;--pos:48"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>4</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
-
-                <div class="raia">
-                    <div class="raia-num">5</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#ec407a;--jaq:#00acc1;--pos:33"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>5</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
-
-                <div class="raia">
-                    <div class="raia-num">6</div>
-                    <div class="faixa">
-                        <div class="largada"></div><div class="chegada"></div>
-                        <div class="cavalo" style="--cor:#eceff1;--jaq:#e53935;--pos:27"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>6</b></i><i class="jq"></i></div>
-                    </div>
-                </div>
+            <div class="pista oculto" id="pista">
+                <!-- as raias e os cavalos são criados pelo JavaScript ao dar a largada -->
             </div>
 
-            <div id="div_msg2" class="mensagem">Aqui aparecem os avisos da corrida (ex.: "Faça sua aposta antes de largar!").</div>
+            <div id="div_msg2" class="mensagem">Cadastre os cavalos, faça sua aposta e dê a largada! 🚦</div>
         </section>
 
         <!-- ================= 4. PÓDIO ================= -->
-        <section class="painel" id="sec_podio">
+        <section class="painel oculto" id="sec_podio"> <!-- Milestone 3 -->
             <h2 class="painel-titulo vermelho">🏆 Pódio</h2>
 
             <div class="podio-palco" id="div_podio">
@@ -310,7 +187,7 @@
         </section>
 
         <!-- ================= 5. ROLETA (só a parte estática) ================= -->
-        <section class="painel" id="sec_roleta">
+        <section class="painel oculto" id="sec_roleta"> <!-- Milestone 3 -->
             <h2 class="painel-titulo amarelo">🎡 Roleta do Bom Dia &amp; Cia</h2>
 
             <!-- Para travar a roleta (aposta perdida), o JS adiciona a classe
@@ -356,7 +233,6 @@
 
     </main>
 
-
-    <!-- O JavaScript entra a partir do Milestone 2 (script.js). -->
+    <script src="script.js"></script>
 </body>
 </html>
