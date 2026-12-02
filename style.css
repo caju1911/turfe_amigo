@@ -829,3 +829,17 @@ main { max-width: 1040px; margin: 0 auto; }
 
 .aposta input:disabled + .aposta-card { opacity: .85; cursor: not-allowed; }
 .aposta input:disabled:not(:checked) + .aposta-card { filter: grayscale(.6); opacity: .6; }
+
+/* ---------- 11. Milestone 3: prêmio sorteado ---------- */
+.fatia.destaque {
+    z-index: 3;
+    font-size: 1.2em;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    text-decoration-thickness: .1em;
+}
+.premio.ganhou {
+    background: #fff59d;
+    border-style: solid;
+    animation: pulsa 1s ease-in-out 3;
+}

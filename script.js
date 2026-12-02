@@ -1,7 +1,7 @@
 // =====================================================================
-// TURFE DO BOM DIA & COMPANHIA — script.js  (Milestone 2)
-// Cadastro, aposta obrigatória, sorteio de tempos e líder a cada volta.
-// (Pódio e roleta entram no Milestone 3.)
+// TURFE DO BOM DIA & COMPANHIA — script.js  (Milestone 3)
+// Cadastro, aposta obrigatória, sorteio de tempos, líder a cada volta,
+// pódio, histórico em ordem inversa e roleta de prêmios.
 // =====================================================================
 
 // ---------- configurações ----------
@@ -44,6 +44,30 @@ const div_msg2 = el('div_msg2')
 const div_apostas = el('div_apostas')
 const div_lider = el('div_lider')
 const pista = el('pista')
+const sec_podio = el('sec_podio')
+const sec_roleta = el('sec_roleta')
+const div_podio = el('div_podio')
+const div_historico = el('div_historico')
+const div_ganhou = el('div_ganhou')
+const div_perdeu = el('div_perdeu')
+const msg_ganhou = el('msg_ganhou')
+const msg_perdeu = el('msg_perdeu')
+const btn_roleta = el('btn_roleta')
+const roleta_area = el('roleta_area')
+const roleta_disco = el('roleta_disco')
+const div_premio = el('div_premio')
+
+// os prêmios são lidos direto das fatias do HTML (na ordem em que aparecem),
+// assim o HTML e o JavaScript nunca ficam diferentes um do outro
+const PREMIOS = [...document.querySelectorAll('#roleta_disco .fatia')].map(f => f.textContent.trim())
+const GRAUS_POR_FATIA = 360 / PREMIOS.length   // 10 fatias = 36 graus cada
+const DURACAO_GIRO = 6000                      // precisa ser igual ao "transition" da roleta no CSS (6s)
+
+// ---------- estado da roleta ----------
+let acertouAposta = false
+let roletaGirando = false
+let roletaJaGirou = false
+let timerRoleta = null
 
 // ---------- utilidades ----------
 
@@ -222,6 +246,11 @@ function iniciar() {
     voltaAtual = 0
     corridaEmAndamento = true
 
+    // corrida nova: esconde o pódio e a roleta da corrida anterior
+    esconder(sec_podio)
+    esconder(sec_roleta)
+    resetarRoleta()
+
     montarPista()
     mostrar(pista)
     mostrar(div_lider)
@@ -337,27 +366,155 @@ function checarAposta(vencedor) {
 // botão "Encerrar Turfe" (só aparece depois da última volta)
 function encerrar() {
     const vencedor = verificarVencedor()
-    const acertou = checarAposta(vencedor)
+    acertouAposta = checarAposta(vencedor)
     const apostado = participantes.find(c => c.id === apostaId)
 
-    const resultado = acertou
-        ? `🎉 Você apostou no ${apostado.nome} e ele ganhou!`
-        : `😢 Você apostou no ${apostado.nome}, mas o vencedor foi o ${vencedor.nome}. Que pena, não foi dessa vez!`
-
     mostrarMensagem(div_msg2,
-        `🏆 Vencedor: ${vencedor.nome} (${vencedor.tempoAcumulado.toFixed(2)} s). ${resultado}`,
-        acertou ? 'ok' : 'erro')
+        `🏆 Vencedor: ${vencedor.nome} (${vencedor.tempoAcumulado.toFixed(2)} s).`,
+        acertouAposta ? 'ok' : 'erro')
 
     esconder(btn_encerrar)
     corridaEmAndamento = false
     travarCampos(false)
-    // (Milestone 3: aqui entram o pódio e a roleta)
+
+    renderPodio()
+    renderHistorico()
+    mostrarResultadoAposta(vencedor, apostado)
+    mostrar(sec_podio)
+    mostrar(sec_roleta)
+    sec_podio.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+// ---------- 5. PÓDIO E HISTÓRICO ----------
+
+// ranking final: menor tempo acumulado primeiro
+function rankingFinal() {
+    return [...participantes].sort((a, b) => a.tempoAcumulado - b.tempoAcumulado)
+}
+
+// um degrau do pódio (o campeão ganha coroa, faíscas e troféu)
+function degrauHTML(cavalo, lugar) {
+    const medalhas = { 1: '🥇', 2: '🥈', 3: '🥉' }
+    const campeao = lugar === 1
+    return `
+        <div class="degrau d${lugar}${campeao ? ' campeao' : ''}">
+            <div class="degrau-topo">
+                ${campeao ? '<span class="coroa">👑</span><span class="faisca f-esq">✨</span><span class="faisca f-dir">✨</span>' : ''}
+                ${cavaloHTML(cavalo)}
+                <strong class="placa">${escapar(cavalo.nome)}</strong>
+                <span class="tempo">${cavalo.tempoAcumulado.toFixed(2)} s</span>
+            </div>
+            <div class="degrau-bloco">
+                <span class="medalha">${medalhas[lugar]}</span><span class="lugar">${lugar}º</span>
+                ${campeao ? '<span class="trofeu">🏆</span>' : ''}
+            </div>
+        </div>`
+}
+
+// pódio com os 3 primeiros (se só correram 2 cavalos, o pódio tem 2 degraus)
+function renderPodio() {
+    const [primeiro, segundo, terceiro] = rankingFinal()
+    div_podio.innerHTML =
+        degrauHTML(segundo, 2) +
+        degrauHTML(primeiro, 1) +
+        (terceiro ? degrauHTML(terceiro, 3) : '')
+}
+
+// histórico da ÚLTIMA volta para a PRIMEIRA (ordem inversa do array historicoVoltas)
+function renderHistorico() {
+    const voltasInvertidas = [...historicoVoltas].reverse()
+    div_historico.setAttribute('start', qtdVoltas)
+
+    div_historico.innerHTML = voltasInvertidas.map(v => `
+        <li class="volta">
+            <h4>Volta ${v.volta}</h4>
+            <ul class="tempos">
+                ${v.resultados.map(r => `
+                <li>
+                    <span class="pos${r.posicao === 1 ? ' p1' : ''}">${r.posicao}º</span>
+                    <b>${escapar(r.nome)}</b>
+                    <span>${r.tempoVolta.toFixed(2)} s</span>
+                    <small>acum. ${r.acumulado.toFixed(2)}</small>
+                </li>`).join('')}
+            </ul>
+        </li>`).join('')
+}
+
+// ---------- 6. RESULTADO DA APOSTA E ROLETA ----------
+
+// acertou: libera o botão da roleta. Errou: mensagem amigável e roleta travada.
+function mostrarResultadoAposta(vencedor, apostado) {
+    esconder(div_ganhou)
+    esconder(div_perdeu)
+
+    if (acertouAposta) {
+        msg_ganhou.innerHTML = `🎉 Você apostou no <b>${escapar(apostado.nome)}</b> e ele ganhou! 🎉`
+        mostrar(div_ganhou)
+        roleta_area.classList.remove('roleta-bloqueada')
+        div_premio.textContent = '🎁 Clique em "Girar a Roleta!" para descobrir seu prêmio!'
+    } else {
+        msg_perdeu.innerHTML = `😢 Que pena, não foi dessa vez! Você apostou no <b>${escapar(apostado.nome)}</b>, ` +
+            `mas o campeão foi o <b>${escapar(vencedor.nome)}</b>. Tente de novo! 🍀`
+        mostrar(div_perdeu)
+        roleta_area.classList.add('roleta-bloqueada')
+        div_premio.textContent = '🔒 A roleta só gira quando o cavalo apostado vence!'
+    }
+}
+
+// deixa a roleta pronta para uma nova corrida
+function resetarRoleta() {
+    clearTimeout(timerRoleta)
+    roletaGirando = false
+    roletaJaGirou = false
+    btn_roleta.disabled = false
+    mostrar(btn_roleta)
+    // volta o disco para 0 grau sem animação
+    roleta_disco.style.transition = 'none'
+    roleta_disco.style.setProperty('--giro', '0deg')
+    void roleta_disco.offsetWidth          // força o navegador a aplicar antes de religar a animação
+    roleta_disco.style.transition = ''
+    document.querySelectorAll('#roleta_disco .fatia').forEach(f => f.classList.remove('destaque'))
+    div_premio.classList.remove('ganhou')
+}
+
+// Sorteia um ângulo (várias voltas), gira o disco com CSS e calcula o prêmio pelo ângulo final
+function girarRoleta() {
+    if (!acertouAposta) return                 // roleta travada
+    if (roletaGirando || roletaJaGirou) return // só um giro por vitória
+
+    roletaGirando = true
+    btn_roleta.disabled = true
+    div_premio.textContent = '🎡 Girando... torça!'
+    sec_roleta.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+    // ângulo aleatório entre 1000 e 2000 graus (várias voltas completas + um pedacinho)
+    const graus = Number((1000 + Math.random() * 1000).toFixed(1))
+    roleta_disco.style.setProperty('--giro', graus + 'deg')   // o CSS faz a animação
+
+    // A seta fica fixa no topo. O disco girou "graus" no sentido horário, então
+    // o ponto do disco que parou embaixo da seta estava a (360 - resto) graus do topo.
+    const anguloFinal = graus % 360
+    const anguloSobSeta = (360 - anguloFinal) % 360
+    const indice = Math.floor(anguloSobSeta / GRAUS_POR_FATIA)
+
+    // espera a animação terminar para revelar o prêmio
+    timerRoleta = setTimeout(() => revelarPremio(indice), DURACAO_GIRO + 300)
+}
+
+function revelarPremio(indice) {
+    roletaGirando = false
+    roletaJaGirou = true
+    esconder(btn_roleta)
+    document.querySelectorAll('#roleta_disco .fatia')[indice].classList.add('destaque')
+    div_premio.innerHTML = `🎉 Você ganhou: <b>${escapar(PREMIOS[indice])}</b>! 🎉`
+    div_premio.classList.add('ganhou')
 }
 
 // ---------- ligando os botões ----------
 btn_cadastrar.addEventListener('click', cadastrar)
 btn_largada.addEventListener('click', iniciar)
 btn_encerrar.addEventListener('click', encerrar)
+btn_roleta.addEventListener('click', girarRoleta)
 ipt_nomeCavalo.addEventListener('keydown', e => { if (e.key === 'Enter') cadastrar() })
 ipt_qtdCavalos.addEventListener('input', () => { if (!corridaEmAndamento) renderApostas() })
 

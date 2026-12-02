@@ -9,10 +9,10 @@
 <body>
 
     <!-- ===================================================================
-         MILESTONE 2 — LÓGICA DA CORRIDA (script.js)
-         O HTML agora é preenchido pelo JavaScript: chips de cadastro, cartões
-         de aposta e raias da pista. Pódio e roleta continuam escondidos (classe
-         "oculto") até o Milestone 3. Nenhuma imagem externa.
+         MILESTONE 3 — PÓDIO E ROLETA (script.js)
+         Pódio, histórico, resultado da aposta e raias da pista são criados pelo
+         JavaScript. As seções de pódio e roleta só aparecem ao "Encerrar Turfe".
+         Nenhuma imagem externa.
          =================================================================== -->
 
     <header class="topo">
@@ -89,105 +89,33 @@
         </section>
 
         <!-- ================= 4. PÓDIO ================= -->
-        <section class="painel oculto" id="sec_podio"> <!-- Milestone 3 -->
+        <section class="painel oculto" id="sec_podio">
             <h2 class="painel-titulo vermelho">🏆 Pódio</h2>
 
-            <div class="podio-palco" id="div_podio">
+            <div class="podio-palco" id="div_podio"></div>
 
-                <!-- 2º lugar -->
-                <div class="degrau d2">
-                    <div class="degrau-topo">
-                        <div class="cavalo" style="--cor:#1e88e5;--jaq:#ffffff"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>2</b></i><i class="jq"></i></div>
-                        <strong class="placa">Relâmpago</strong>
-                        <span class="tempo">40.02 s</span>
-                    </div>
-                    <div class="degrau-bloco"><span class="medalha">🥈</span><span class="lugar">2º</span></div>
-                </div>
-
-                <!-- 1º lugar (campeão: coroa, brilho e troféu) -->
-                <div class="degrau d1 campeao">
-                    <div class="degrau-topo">
-                        <span class="coroa">👑</span>
-                        <span class="faisca f-esq">✨</span>
-                        <span class="faisca f-dir">✨</span>
-                        <div class="cavalo" style="--cor:#e53935;--jaq:#ffd600"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>1</b></i><i class="jq"></i></div>
-                        <strong class="placa">Trovão</strong>
-                        <span class="tempo">39.58 s</span>
-                    </div>
-                    <div class="degrau-bloco"><span class="medalha">🥇</span><span class="lugar">1º</span><span class="trofeu">🏆</span></div>
-                </div>
-
-                <!-- 3º lugar -->
-                <div class="degrau d3">
-                    <div class="degrau-topo">
-                        <div class="cavalo" style="--cor:#8e24aa;--jaq:#ffeb3b"><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="perna"></i><i class="pescoco"></i><i class="cabeca"></i><i class="corpo"><b>4</b></i><i class="jq"></i></div>
-                        <strong class="placa">Pipoca</strong>
-                        <span class="tempo">40.71 s</span>
-                    </div>
-                    <div class="degrau-bloco"><span class="medalha">🥉</span><span class="lugar">3º</span></div>
-                </div>
-            </div>
 
             <!-- Histórico: da ÚLTIMA volta para a PRIMEIRA (ordem inversa).
-                 Os números abaixo são só de exemplo. -->
+                 O JavaScript monta a lista a partir do array historicoVoltas. -->
             <h3 class="sub-titulo">📜 Histórico da corrida (da última volta para a primeira)</h3>
-            <ol class="voltas" id="div_historico" reversed start="5">
+            <ol class="voltas" id="div_historico" reversed></ol>
 
-                <li class="volta">
-                    <h4>Volta 5</h4>
-                    <ul class="tempos">
-                        <li><span class="pos p1">1º</span><b>Trovão</b><span>7.42 s</span><small>acum. 39.58</small></li>
-                        <li><span class="pos">2º</span><b>Relâmpago</b><span>7.95 s</span><small>acum. 40.02</small></li>
-                        <li><span class="pos">3º</span><b>Pipoca</b><span>8.10 s</span><small>acum. 40.71</small></li>
-                        <li><span class="pos">4º</span><b>Faísca</b><span>7.88 s</span><small>acum. 41.40</small></li>
-                        <li><span class="pos">5º</span><b>Estrela</b><span>8.31 s</span><small>acum. 41.93</small></li>
-                        <li><span class="pos">6º</span><b>Jujuba</b><span>8.04 s</span><small>acum. 42.55</small></li>
-                    </ul>
-                </li>
-
-                <li class="volta">
-                    <h4>Volta 4</h4>
-                    <ul class="tempos">
-                        <li><span class="pos p1">1º</span><b>Relâmpago</b><span>7.90 s</span><small>acum. 32.07</small></li>
-                        <li><span class="pos">2º</span><b>Trovão</b><span>8.20 s</span><small>acum. 32.16</small></li>
-                        <li><span class="pos">3º</span><b>Pipoca</b><span>7.65 s</span><small>acum. 32.61</small></li>
-                        <li><span class="pos">4º</span><b>Faísca</b><span>8.55 s</span><small>acum. 33.52</small></li>
-                        <li><span class="pos">5º</span><b>Estrela</b><span>7.60 s</span><small>acum. 33.62</small></li>
-                        <li><span class="pos">6º</span><b>Jujuba</b><span>8.88 s</span><small>acum. 34.51</small></li>
-                    </ul>
-                </li>
-
-                <li class="volta">
-                    <h4>Volta 3</h4>
-                    <ul class="tempos">
-                        <li><span class="pos p1">1º</span><b>Trovão</b><span>8.10 s</span><small>acum. 23.96</small></li>
-                        <li><span class="pos">2º</span><b>Relâmpago</b><span>7.30 s</span><small>acum. 24.17</small></li>
-                        <li><span class="pos">3º</span><b>Pipoca</b><span>8.40 s</span><small>acum. 24.96</small></li>
-                        <li><span class="pos">4º</span><b>Faísca</b><span>7.65 s</span><small>acum. 24.97</small></li>
-                        <li><span class="pos">5º</span><b>Jujuba</b><span>7.75 s</span><small>acum. 25.63</small></li>
-                        <li><span class="pos">6º</span><b>Estrela</b><span>8.80 s</span><small>acum. 26.02</small></li>
-                    </ul>
-                </li>
-            </ol>
-
-            <!-- Resultado da aposta: o JS mostra UM dos dois blocos (Milestone 2/3) -->
+            <!-- Resultado da aposta: o JS mostra UM dos dois blocos -->
             <div class="resultado-aposta" id="div_aposta_resultado">
 
-                <div class="aposta-ganhou">
-                    <span class="tag-preview">estado: apostou no campeão</span>
-                    <p class="aposta-msg">🎉 Você apostou no <b>Trovão</b> e ele ganhou! 🎉</p>
+                <div class="aposta-ganhou oculto" id="div_ganhou">
+                    <p class="aposta-msg" id="msg_ganhou"></p>
                     <button type="button" class="btn btn-roleta" id="btn_roleta">🎡 Girar a Roleta!</button>
                 </div>
 
-                <div class="aposta-perdeu">
-                    <span class="tag-preview">estado: apostou em outro cavalo</span>
-                    <p class="aposta-msg">😢 Que pena, não foi dessa vez! Tente de novo! 🍀</p>
+                <div class="aposta-perdeu oculto" id="div_perdeu">
+                    <p class="aposta-msg" id="msg_perdeu"></p>
                 </div>
             </div>
         </section>
 
         <!-- ================= 5. ROLETA (só a parte estática) ================= -->
-        <section class="painel oculto" id="sec_roleta"> <!-- Milestone 3 -->
+        <section class="painel oculto" id="sec_roleta">
             <h2 class="painel-titulo amarelo">🎡 Roleta do Bom Dia &amp; Cia</h2>
 
             <!-- Para travar a roleta (aposta perdida), o JS adiciona a classe
@@ -232,6 +160,8 @@
         </section>
 
     </main>
+
+    <footer class="rodape">Feito com HTML, CSS e muito carinho 💛 — sem nenhuma imagem externa.</footer>
 
     <script src="script.js"></script>
 </body>
