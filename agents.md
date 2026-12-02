@@ -1,88 +1,57 @@
-# Agents.md – Turfe “Bom Dia e Companhia”
+# Agents.md – Corrida de Cavalos Estilo "Bom Dia e Companhia"
 
 ## 1. Contexto do Projeto
-Você é um agente de desenvolvimento web especializado em JavaScript, HTML e CSS. Sua tarefa é modificar um jogo de turfe já existente (Partes 1 e 2) para implementar o **Desafio Extra** proposto, incorporando o tema visual e sonoro do programa infantil brasileiro **“Bom Dia e Companhia”** (anos 2000).
+Você é um agente de desenvolvimento web (HTML, CSS, JavaScript). Sua tarefa é evoluir um jogo de turfe existente para a versão "Desafio Extra", adicionando uma forte identidade visual baseada no programa infantil "Bom Dia e Companhia" (SBT, anos 2000) e implementando um sistema de apostas com roleta de prêmios.
 
-O jogo atual já possui:
-- Corrida com 2 a 6 cavalos (nomes personalizáveis).
-- Número de voltas configurável (mínimo 1).
-- Sorteio de tempo por volta (entre 7,0 e 9,0, com uma casa decimal).
-- Exibição do tempo da volta e tempo acumulado por cavalo.
-- Pódio com os três melhores colocados ao final.
+## 2. Referências Visuais (MUITO IMPORTANTE)
+- **Cavalos e Pista:** Devem ter estética de brinquedo de plástico (estilo Playmobil). A pista deve ser segmentada nas cores verde e amarelo (como um tabuleiro). Os cavalos devem ter pequenos jóqueis.
+- **Roleta:** Deve ser uma réplica em CSS/HTML da roleta do programa. Fatias coloridas (amarelo, azul, vermelho), textos com os prêmios (Pictureka, Barbie, Celular, PSP, etc.), e uma seta no topo. Na base, a clássica divisão "Meninos" (Azul) e "Meninas" (Vermelho/Rosa).
 
-## 2. Requisitos do Desafio Extra
-1. **Durante o Turfe**: A cada volta, exibir de forma clara **qual cavalo está ganhando** e **qual a diferença de tempo para o segundo colocado**.
-2. **Encerramento do Turfe**:
-   - Botão de encerramento elegante (“Turfe Amigo”).
-   - Ao clicar, exibir uma **nova página** (ou tela) com:
-     - Três imagens de cavalo (uma para cada colocado no pódio).
-     - Resultado de cada cavalo, **da última volta para a primeira** (ordem inversa).
-     - Destaque visual para o **cavalo campeão**.
-   - Liberdade criativa para layout e animações.
+## 3. Novas Funcionalidades (Desafio Extra + Apostas)
+1.  **Sistema de Apostas:**
+    - Antes da corrida começar, o usuário deve escolher em qual cavalo deseja apostar (via botões ou select).
+    - O jogo deve guardar essa escolha.
+2.  **Durante o Turfe:**
+    - Atualizar a cada volta quem está na liderança e a diferença para o segundo colocado.
+3.  **Tela de Encerramento e Pódio:**
+    - Exibir o pódio (3 melhores) com imagens de cavalos.
+    - Mostrar o histórico da última volta para a primeira.
+    - Destacar o cavalo campeão.
+    - **Condição de Vitória da Aposta:** Se o cavalo apostado for o campeão, habilitar o botão "Girar a Roleta!". Se perder, exibir uma mensagem amigável ("Não foi dessa vez!").
+4.  **A Roleta de Prêmios:**
+    - Se o jogador ganhar a aposta, exibir a roleta.
+    - A roleta deve girar (animação CSS) e parar em um prêmio aleatório.
+    - Exibir um alerta ou modal com o prêmio ganho.
 
-## 3. Tema “Bom Dia e Companhia”
-Incorpore elementos do programa infantil:
-- **Cores vibrantes e alegres**: amarelo, azul, vermelho, verde, roxo.
-- **Tipografia lúdica**: fontes arredondadas, com aparência de desenho animado.
-- **Nomes dos cavalos**: sugerir nomes divertidos (ex.: “Pé de Pano”, “Trovão”, “Relâmpago”, “Estrela”, “Faísca”, “Cometa”, “Alazão”, “Pintado”).
-- **Narração/Comentário**: adicionar textos dinâmicos como “E lá vai o Trovão disparando!”, “Relâmpago assume a liderança!”.
-- **Sons e animações**: efeitos sonoros simples (opcional) e animações CSS (pulinhos, poeira, etc.).
-- **Personagens**: se possível, usar elementos gráficos que remetam ao programa (ex.: silhuetas de cavalos coloridos, cenário de fazenda, sol sorridente).
+## 4. Tarefas de Implementação
 
-## 4. Tarefas Detalhadas para o Agente
-### 4.1. Modificar a exibição da corrida
-- A cada volta, após sortear os tempos, calcular:
-  - O cavalo com menor tempo acumulado (líder).
-  - A diferença entre o líder e o segundo colocado (em segundos, com uma casa decimal).
-- Exibir uma faixa ou destaque visual: “🏆 Líder: [Nome] – Diferença para o 2º: [X,X]s”.
-- Atualizar dinamicamente a cada volta.
+### 4.1. UI/UX (Estilo Visual)
+- **Pista:** Use `repeating-linear-gradient` no CSS para criar o efeito de pista verde/amarela segmentada.
+- **Cavalos:** Use emojis 🐎 ou crie formas em CSS que lembrem plástico (brilho, bordas arredondadas).
+- **Roleta:** Use `conic-gradient` para criar as fatias coloridas. Adicione a seta no topo com `clip-path` ou SVG. Crie a animação de giro com `transform: rotate()` e `transition` no CSS.
 
-### 4.2. Criar a tela de encerramento
-- Adicionar um botão “Encerrar Turfe” (ou “Turfe Amigo”) que só aparece após a última volta.
-- Ao clicar, esconder a tela da corrida e mostrar uma nova seção (pode ser um modal ou uma nova “página” com `display: none`).
-- Nessa tela:
-  - Mostrar o pódio com três imagens de cavalo (podem ser emojis 🐎 ou imagens SVG/PNG genéricas).
-  - Listar os resultados de cada cavalo **da última volta para a primeira** (detalhamento inverso).
-  - Destacar o campeão com coroa, troféu, animação ou borda especial.
-  - Incluir um botão “Voltar” ou “Jogar Novamente” para reiniciar.
+### 4.2. Lógica de Programação (JS)
+- `iniciarCorrida()`: Só deve rodar se o usuário tiver feito uma aposta.
+- `calcularVencedor()`: Ao final das voltas, verifica qual cavalo tem o menor tempo acumulado.
+- `verificarAposta()`: Compara o vencedor com o cavalo apostado.
+- `girarRoleta()`: Gera um número aleatório (ex: 0 a 360 graus) para definir onde a roleta vai parar e calcula qual prêmio foi sorteado com base no ângulo.
 
-### 4.3. Integrar o tema visual
-- Alterar paleta de cores para tons pastel/vibrantes.
-- Adicionar um cabeçalho com o título “Turfe Amigo – Bom Dia e Companhia”.
-- Inserir um personagem mascote (ex.: um cavalo sorridente) via CSS ou imagem.
-- Utilizar fontes do Google Fonts (ex.: “Fredoka One”, “Baloo 2”).
-- Adicionar animações CSS simples (pulo do cavalo, confete ao final).
-
-### 4.4. Organização do Código
-- Manter a lógica existente de sorteio e acumulação de tempos.
-- Criar funções separadas para:
-  - `atualizarLider()` – calcula e exibe líder e diferença.
-  - `mostrarPodio()` – monta a tela final.
-  - `gerarImagemCavalo(posicao)` – retorna um emoji ou caminho de imagem.
-- Utilizar `localStorage` ou variáveis globais para armazenar os tempos de cada volta (necessário para o detalhamento inverso).
+### 4.3. Lista de Prêmios Sugeridos para a Roleta
+- Pictureka
+- Barbie
+- PSP
+- Max Steel
+- Cara a Cara
+- Hot Wheels
+- R$ 1.000,00
+- Computador
+- Celular
+- Pasta Térmica
 
 ## 5. Critérios de Aceitação
-- [ ] A cada volta, o líder e a diferença para o segundo são exibidos corretamente.
-- [ ] O botão de encerramento aparece apenas após a última volta.
-- [ ] A tela de encerramento mostra o pódio com três imagens de cavalo.
-- [ ] Os resultados são listados da última volta para a primeira.
-- [ ] O cavalo campeão é destacado visualmente.
-- [ ] O tema “Bom Dia e Companhia” é claramente perceptível (cores, fontes, nomes, animações).
-- [ ] O código não quebra as funcionalidades das Partes 1 e 2.
-
-## 6. Exemplos de Nomes de Cavalos (Sugestões)
-- Pé de Pano
-- Trovão
-- Relâmpago
-- Estrela
-- Faísca
-- Cometa
-- Alazão
-- Pintado
-- Coração
-- Ventania
-
-## 7. Observações Finais
-- Priorize a experiência do usuário: a corrida deve ser divertida e colorida.
-- Teste em diferentes navegadores.
-- Comente o código para facilitar futuras manutenções.
+- [ ] O usuário consegue escolher um cavalo para apostar antes de começar.
+- [ ] A corrida exibe o líder e a diferença a cada volta.
+- [ ] A pista tem visual segmentado e os cavalos lembram brinquedos.
+- [ ] O pódio final destaca o campeão e lista os resultados em ordem inversa.
+- [ ] Se o cavalo apostado ganhar, a roleta aparece e gira suavemente.
+- [ ] A roleta para em um prêmio aleatório e o exibe para o usuário.
