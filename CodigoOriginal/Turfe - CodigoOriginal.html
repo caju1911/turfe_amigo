@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turfe amigo</title>
+</head>
+<body>
+    <h3>Turfe amigo</h3>
+    <!-- separei em cadastro e corrida para que seja mais fácil de ver e entender o programa -->
+
+    <!-- essa é a parte do cadastro -->
+    <h4>Cadastro</h4>
+    <span>Insira o nome do cavalo que deseja cadastrar:</span>
+    <input type="text" id="ipt_nomeCavalo"> <br>
+    <button onclick="cadastrar()">Cadastrar cavalo</button>
+    <div id="div_msg1"></div>
+
+<!-- essa é a parte de configurar como o usuário deseja que a corrida seja -->
+    <h4>Corrida</h4>
+    <span>Insira a quantidade de voltas que o turfe terá:</span>
+    <input type="text" id="ipt_qtdVoltas"> <br>
+    <span>Insira quantos cavalos participarão da corrida:</span>
+    <input type="text" id="ipt_qtdCavalos"> <br>
+    <button onclick="iniciar()">Dar a largada</button>
+    <div id="div_msg2"></div>
+    
+</body>
+</html>
+<script>
+    let listaCavalos = []
+
+    function cadastrar(){
+        let nome = ipt_nomeCavalo.value
+
+        if (nome == ''){
+            alert('Não é possível cadastrar um cavalo sem nome!')
+        } else if (listaCavalos.length >= 6){
+            alert('Número máximo de cavalos atingido!')
+        } else {
+            let cavalo = {
+                nome: nome,
+                tempoAcumulado: 0
+            }
+            listaCavalos.push(cavalo)
+            div_msg1.innerHTML = `Cavalo adicionado com sucesso! <br>
+            Total de cavalos adicionados: ${listaCavalos.length}`
+        }
+    }
+
+    function iniciar(){
+        let qtdVoltas = Number(ipt_qtdVoltas.value)
+        let qtdCavalos = Number(ipt_qtdCavalos.value)
+        let msg = ''
+        // variáveis para que possamos validar o pódio
+        // botei numeros muito grandes para que seja mais fácil validar numeros menores
+        let primeiroTempo = 1000000000
+        let segundoTempo = 1000000000
+        let terceiroTempo = 1000000000
+        let primeiroLugar = ''
+        let segundoLugar = ''
+        let terceiroLugar = ''
+
+
+        // validações para que o código rode corretamente
+        if (qtdVoltas <= 0 || isNaN(qtdVoltas)){
+            alert('Insira um número válido de voltas!')
+        } else if (qtdCavalos < 2 || isNaN(qtdCavalos)){
+            alert('O turfe deve ter no mínimo dois cavalos!')
+        } else if (qtdCavalos > 6){
+            alert('O turfe deve ter no máximo seis cavalos!')
+        } else if (listaCavalos.length < qtdCavalos){
+            alert(`Você adicionou apenas ${listaCavalos.length} cavalos. Adicione mais cavalos!`)
+        } // quando está tudo certinho, o programa começa a rodar aqui
+        else {
+            let participantes = []
+            // zerar tempo dos cavalos
+            for (let i = 0; i < listaCavalos.length; i++){
+                listaCavalos[i].tempoAcumulado = 0;
+            }
+            // adicionar cavalos aos participantes
+            for (let i = 0; i < qtdCavalos; i++){
+                participantes.push(listaCavalos[i])
+            }
+            // esse eh o for enorme eh o for da corrida
+
+            // esse primeiro for conta as voltas, ele tem q vim 1º p/ q o numero aleatorio seja adicionado
+            // de acordo com as voltas
+            for (let volta = 1; volta <= qtdVoltas; volta++){
+                msg += `<b>Volta ${volta}</b> <br>`
+
+                // aqui ele roda toda a lista de participantes para adicionar ao cavalo o tempo sorteado
+                // ele faz isso por volta, 1º o programa conta a volta > 2º adiciona a cada cavalo o tempo sorteado
+                for (let i = 0; i < participantes.length; i ++){
+                let tempo = Number((7 + Math.random() * 2).toFixed(2));
+                participantes[i].tempoAcumulado += tempo
+                msg += `<b>${participantes[i].nome}</b> - ${tempo} - ${participantes[i].tempoAcumulado.toFixed(2)}`
+
+
+                // pra manter a formatacao da msg igual a parte 1, esse if eh pra adicionar o hifen a msg!
+                // enquanto nao chegar ao ultimo, ele vai adicionar o hifen na msg
+
+                if (i < participantes.length - 1){
+                msg += ` - `
+                }
+            }
+
+            // adicionar quebra de linha ao terminar o loop da volta
+            msg += `<br> <br>`                
+            }
+
+            // aqui eh a nossa validação do pódio: ela percorre a lista toda de participantes e compara
+            // o tempo acumulado de cada cavalo ao numero q ta atualmente na variavel de 1º, 2º e 3º lugar
+
+            for (let i = 0; i < participantes.length; i++){
+
+            // nós temos que "empurrar" pra baixo no primeiro e segundo lugar,
+            // para garantir que todos estejam preenchidos!
+            if (participantes[i].tempoAcumulado < primeiroTempo){
+                terceiroLugar = segundoLugar
+                terceiroTempo = segundoTempo
+                segundoLugar = primeiroLugar
+                segundoTempo = primeiroTempo
+                primeiroLugar = participantes[i].nome
+                primeiroTempo = participantes[i].tempoAcumulado
+            } else if (participantes[i].tempoAcumulado < segundoTempo){
+                terceiroLugar = segundoLugar
+                terceiroTempo = segundoTempo
+                segundoLugar = participantes[i].nome
+                segundoTempo = participantes[i].tempoAcumulado
+            } else if (participantes[i].tempoAcumulado < terceiroTempo){
+                terceiroLugar = participantes[i].nome
+                terceiroTempo = participantes[i].tempoAcumulado
+            }
+    }
+
+        msg += `<b>Pódio</b> <br>`
+        msg += `<b>1º lugar:</b> ${primeiroLugar} - Completou em ${primeiroTempo.toFixed(2)} segundos <br>`
+        msg += `<b>2º lugar:</b> ${segundoLugar} - Completou em  ${segundoTempo.toFixed(2)} segundos <br>`
+        if (terceiroLugar != ''){
+        msg += `<b>3º lugar:</b> ${terceiroLugar} - Completou em ${terceiroTempo.toFixed(2)} segundos`
+    }
+
+            div_msg2.innerHTML = `${msg} <br>`
+
+        }
+    }
+</script>
