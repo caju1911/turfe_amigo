@@ -1,943 +1,148 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turfe Amigo - Bom Dia & Cia</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
-            color: #1d2b53;
-            background: #ffd23f;
-            background-image:
-                radial-gradient(circle at 10% 20%, #ff6b6b 0 40px, transparent 41px),
-                radial-gradient(circle at 90% 15%, #4ecdc4 0 60px, transparent 61px),
-                radial-gradient(circle at 80% 85%, #ff9f1c 0 50px, transparent 51px),
-                radial-gradient(circle at 15% 90%, #5f6cff 0 45px, transparent 46px);
-            background-attachment: fixed;
-            min-height: 100vh;
-        }
-        header {
-            text-align: center;
-            padding: 24px 10px 10px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 3rem;
-            color: #fff;
-            text-shadow: 3px 3px 0 #e63946, 6px 6px 0 #1d2b53;
-            letter-spacing: 2px;
-        }
-        header .sub {
-            display: inline-block;
-            margin-top: 8px;
-            background: #e63946;
-            color: #fff;
-            padding: 6px 18px;
-            border-radius: 30px;
-            font-weight: 600;
-            transform: rotate(-2deg);
-            box-shadow: 3px 3px 0 #1d2b53;
-        }
-        .caixa {
-            max-width: 900px;
-            margin: 20px auto;
-            background: #fff;
-            border: 4px solid #1d2b53;
-            border-radius: 24px;
-            padding: 20px 26px;
-            box-shadow: 8px 8px 0 #1d2b53;
-        }
-        h2 { margin-top: 0; color: #e63946; }
-        label { font-weight: 600; display: block; margin: 10px 0 4px; }
-        input, select {
-            font-family: inherit;
-            font-size: 1rem;
-            padding: 8px 12px;
-            border: 3px solid #1d2b53;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 320px;
-        }
-        .linha { display: flex; gap: 20px; flex-wrap: wrap; }
-        button {
-            font-family: inherit;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            background: #4ecdc4;
-            color: #1d2b53;
-            border: 3px solid #1d2b53;
-            border-radius: 40px;
-            padding: 10px 26px;
-            margin-top: 16px;
-            box-shadow: 4px 4px 0 #1d2b53;
-            transition: transform .1s;
-        }
-        button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1d2b53; }
-        button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1d2b53; }
-        button:disabled { opacity: .5; cursor: not-allowed; }
-        .btn-vermelho { background: #e63946; color: #fff; }
-        .btn-amarelo { background: #ffd23f; }
-        .erro { color: #e63946; font-weight: 600; min-height: 1.2em; }
-        .escondido { display: none !important; }
-
-        /* ---------- Pista ---------- */
-        .pista {
-            background: #6ab04c;
-            border: 4px solid #1d2b53;
-            border-radius: 16px;
-            padding: 8px 0;
-            position: relative;
-            overflow: hidden;
-        }
-        .raia {
-            position: relative;
-            height: 46px;
-            border-bottom: 2px dashed rgba(255,255,255,.6);
-        }
-        .raia:last-child { border-bottom: none; }
-        .raia .nome-raia {
-            position: absolute;
-            left: 8px; top: 12px;
-            color: #fff;
-            font-size: .8rem;
-            font-weight: 600;
-            opacity: .85;
-        }
-        .chegada {
-            position: absolute;
-            right: 40px; top: 0; bottom: 0;
-            width: 10px;
-            background: repeating-linear-gradient(#fff 0 8px, #1d2b53 8px 16px);
-        }
-        .cavalinho {
-            position: absolute;
-            top: 2px;
-            left: 0;
-            font-size: 2.2rem;
-            transform: scaleX(-1);
-            transition: left .8s ease-out;
-        }
-
-        /* ---------- Voltas ---------- */
-        .volta {
-            border: 3px solid #1d2b53;
-            border-radius: 16px;
-            margin: 14px 0;
-            overflow: hidden;
-            animation: entrar .5s ease-out;
-        }
-        @keyframes entrar {
-            from { opacity: 0; transform: translateY(20px) scale(.97); }
-            to   { opacity: 1; transform: none; }
-        }
-        .volta-titulo {
-            background: #5f6cff;
-            color: #fff;
-            padding: 6px 14px;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-        .volta table { width: 100%; border-collapse: collapse; }
-        .volta td, .volta th { padding: 6px 12px; text-align: left; }
-        .volta tr:nth-child(even) { background: #f3f4ff; }
-        .volta .lider-linha { background: #fff4c2 !important; font-weight: 700; }
-        .volta-lider {
-            background: #ffd23f;
-            padding: 8px 14px;
-            font-weight: 600;
-            border-top: 3px solid #1d2b53;
-        }
-
-        /* ---------- Pódio ---------- */
-        .podio {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-        .degrau {
-            text-align: center;
-            width: 160px;
-        }
-        .degrau .bloco {
-            border: 3px solid #1d2b53;
-            border-radius: 12px 12px 0 0;
-            color: #fff;
-            font-size: 2rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ouro .bloco   { background: #f9c80e; height: 140px; color: #1d2b53; }
-        .prata .bloco  { background: #a5b1c2; height: 100px; }
-        .bronze .bloco { background: #cd7f32; height: 70px; }
-        .degrau .nome { font-weight: 700; font-size: 1.1rem; }
-        .degrau .tempo { font-size: .9rem; }
-
-        /* ---------- Encerramento ---------- */
-        .cartoes { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-        .cartao {
-            flex: 1 1 240px;
-            max-width: 280px;
-            border: 4px solid #1d2b53;
-            border-radius: 20px;
-            padding: 12px;
-            text-align: center;
-            background: #f3f4ff;
-        }
-        .cartao svg { width: 100%; max-width: 200px; }
-        .cartao h3 { margin: 6px 0; }
-        .cartao ul { list-style: none; padding: 0; margin: 0; text-align: left; font-size: .95rem; max-height: 220px; overflow-y: auto; }
-        .cartao li { padding: 3px 6px; border-bottom: 1px dashed #c9cbe8; }
-        .campeao {
-            background: linear-gradient(160deg, #fff4c2, #ffd23f);
-            transform: scale(1.06);
-            box-shadow: 0 0 0 6px #f9c80e, 8px 8px 0 6px #1d2b53;
-            order: -1;
-            animation: brilho 1.6s ease-in-out infinite alternate;
-        }
-        @keyframes brilho {
-            from { box-shadow: 0 0 0 6px #f9c80e, 0 0 10px 6px rgba(249,200,14,.4); }
-            to   { box-shadow: 0 0 0 6px #f9c80e, 0 0 40px 16px rgba(249,200,14,.9); }
-        }
-        .coroa { font-size: 2.6rem; animation: pular 1s ease-in-out infinite alternate; display: inline-block; }
-        @keyframes pular { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-8px) rotate(8deg); } }
-        .aposta-resultado {
-            text-align: center;
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: 16px;
-            border: 3px dashed #1d2b53;
-        }
-        .ganhou-aposta { background: #d4f8e8; }
-        .perdeu-aposta { background: #ffe0e0; }
-
-        /* ---------- Roleta ---------- */
-        .fundo-modal {
-            position: fixed; inset: 0;
-            background: rgba(29, 43, 83, .85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
-            padding: 10px;
-        }
-        .modal {
-            background: #fff;
-            border: 5px solid #1d2b53;
-            border-radius: 28px;
-            padding: 20px 30px 26px;
-            text-align: center;
-            max-width: 520px;
-            width: 100%;
-            animation: entrar .4s ease-out;
-        }
-        .modal h2 { font-size: 1.8rem; margin-bottom: 6px; }
-        .roleta-area { position: relative; width: 360px; max-width: 100%; margin: 10px auto 0; }
-        .seta {
-            position: absolute;
-            top: -14px; left: 50%;
-            transform: translateX(-50%);
-            width: 0; height: 0;
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-top: 40px solid #e63946;
-            filter: drop-shadow(2px 3px 0 #1d2b53);
-            z-index: 2;
-        }
-        .seta.tremendo { animation: tremer .1s linear infinite; }
-        @keyframes tremer { 0%,100% { transform: translateX(-50%) rotate(-6deg); } 50% { transform: translateX(-50%) rotate(6deg); } }
-        #svg_roleta {
-            width: 100%;
-            display: block;
-            transition: transform 6s cubic-bezier(.12, .7, .1, 1);
-        }
-        .luzes {
-            position: absolute; inset: -10px;
-            border-radius: 50%;
-            border: 10px dotted #ffd23f;
-            pointer-events: none;
-            animation: girarLuz 2s linear infinite;
-        }
-        @keyframes girarLuz { to { transform: rotate(360deg); } }
-        .premio-desenho svg { width: 240px; max-width: 100%; animation: premioEntra .8s cubic-bezier(.3,1.6,.5,1); }
-        @keyframes premioEntra { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
-        .parabens {
-            font-size: 2.4rem;
-            color: #e63946;
-            text-shadow: 2px 2px 0 #ffd23f, 4px 4px 0 #1d2b53;
-            margin: 0;
-        }
-        .confete {
-            position: fixed;
-            top: -20px;
-            width: 12px; height: 18px;
-            z-index: 100;
-            pointer-events: none;
-            animation: cair linear forwards;
-        }
-        @keyframes cair { to { transform: translateY(110vh) rotate(720deg); } }
-    </style>
+    <title>Turfe amigo</title>
 </head>
 <body>
-
-    <header>
-        <h1>🐎 Turfe Amigo 🐎</h1>
-        <div class="sub">Edição especial Bom Dia &amp; Cia ☀️</div>
-    </header>
-
-    <!-- ================= TELA 1: CONFIGURAÇÃO ================= -->
-    <section class="caixa" id="sec_config">
-        <h2>1. Monte o seu turfe</h2>
-        <div class="linha">
-            <div>
-                <label for="ipt_qtdCavalos">Quantidade de cavalos (2 a 6):</label>
-                <input type="number" id="ipt_qtdCavalos" min="2" max="6" value="3">
-            </div>
-            <div>
-                <label for="ipt_nVoltas">Quantidade de voltas:</label>
-                <input type="number" id="ipt_nVoltas" min="1" value="7">
-            </div>
-        </div>
-        <button onclick="criarCampos()">Continuar ➜</button>
-        <p class="erro" id="p_erroConfig"></p>
-
-        <div id="div_cadastro" class="escondido">
-            <h2>2. Dê um nome para cada cavalo</h2>
-            <div id="div_nomes"></div>
-
-            <h2>3. Faça a sua aposta! 💰</h2>
-            <p>Se o seu cavalo for o <b>campeão</b>, você ganha uma chance de girar a <b>Roleta do Bom Dia &amp; Cia</b>!</p>
-            <select id="sel_aposta"></select>
-            <br>
-            <button class="btn-vermelho" onclick="darLargada()">🏁 Dar a Largada</button>
-            <p class="erro" id="p_erroCadastro"></p>
-        </div>
-    </section>
-
-    <!-- ================= TELA 2: CORRIDA ================= -->
-    <section class="caixa escondido" id="sec_corrida">
-        <h2 id="h2_statusCorrida">E foi dada a largada!</h2>
-        <p>Sua aposta: <b id="b_aposta"></b></p>
-        <div class="pista" id="div_pista"></div>
-
-        <div id="div_voltas"></div>
-
-        <div id="div_podio" class="escondido">
-            <h2>🏆 Pódio</h2>
-            <div class="podio" id="div_degraus"></div>
-            <div style="text-align:center">
-                <button class="btn-amarelo" onclick="mostrarEncerramento()">✨ Ver o grande encerramento</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================= TELA 3: ENCERRAMENTO ================= -->
-    <section class="caixa escondido" id="sec_encerramento">
-        <h2 style="text-align:center">🎉 Grande Final do Turfe Amigo 🎉</h2>
-        <p style="text-align:center">Os campeões e todas as suas voltas (da última para a primeira):</p>
-        <div class="cartoes" id="div_cartoes"></div>
-        <div id="div_resultadoAposta"></div>
-        <div style="text-align:center">
-            <button onclick="location.reload()">🔄 Nova corrida</button>
-        </div>
-    </section>
-
-    <!-- ================= ROLETA ================= -->
-    <div class="fundo-modal escondido" id="div_modalRoleta">
-        <div class="modal">
-            <h2>☀️ Roleta do Bom Dia &amp; Cia ☀️</h2>
-            <p>Gire e descubra o seu prêmio!</p>
-            <div class="roleta-area">
-                <div class="seta" id="div_seta"></div>
-                <div class="luzes"></div>
-                <svg id="svg_roleta" viewBox="0 0 400 400"></svg>
-            </div>
-            <button class="btn-vermelho" id="btn_girar" onclick="girarRoleta()">🎡 GIRAR!</button>
-        </div>
-    </div>
-
-    <!-- ================= PRÊMIO ================= -->
-    <div class="fundo-modal escondido" id="div_modalPremio">
-        <div class="modal">
-            <p class="parabens">PARABÉNS!</p>
-            <h2 id="h2_premio"></h2>
-            <div class="premio-desenho" id="div_premioDesenho"></div>
-            <button onclick="fecharPremio()">Oba! 🥳</button>
-        </div>
-    </div>
-
-<script>
-    // ======================================================
-    //                  DADOS DO TURFE
-    // ======================================================
-    let listaCavalo = [];
-    let voltas = 0;
-    let voltaAtual = 0;
-    let aposta = -1;
-    let timer = null;
-    let roletaGirou = false;
-    let rotacaoRoleta = 0;
-
-    const coresCavalos = [
-        { corpo: '#8b5a2b', crina: '#3b2412' },
-        { corpo: '#f2f2f2', crina: '#9aa0a6' },
-        { corpo: '#2d2d2d', crina: '#000000' },
-        { corpo: '#d4a373', crina: '#fefae0' },
-        { corpo: '#a0522d', crina: '#f4e1c1' },
-        { corpo: '#7d6b5d', crina: '#2b211a' }
-    ];
-    const coresRaias = ['#e63946', '#5f6cff', '#ff9f1c', '#9b5de5', '#00bbf9', '#f15bb5'];
-
-    const premios = [
-        { nome: 'um PlayStation',            curto: 'PlayStation',   cor: '#1d3fbb', desenho: desenharPlaystation },
-        { nome: 'MIL REAIS',                 curto: 'R$ 1.000',      cor: '#2a9d8f', desenho: desenharDinheiro },
-        { nome: 'uma Pista da Hot Wheels',   curto: 'Pista Hot Wheels', cor: '#ff7b00', desenho: desenharPistaHotWheels },
-        { nome: 'a Casa da Barbie',          curto: 'Casa da Barbie', cor: '#ff4fa3', desenho: desenharCasaBarbie },
-        { nome: 'uma Bicicleta',             curto: 'Bicicleta',     cor: '#e63946', desenho: desenharBicicleta },
-        { nome: 'um Tablet',                 curto: 'Tablet',        cor: '#9b5de5', desenho: desenharTablet }
-    ];
-
-    // ======================================================
-    //                  FUNÇÕES AUXILIARES
-    // ======================================================
-    function formatar(numero) {
-        return numero.toFixed(2).replace('.', ',');
-    }
-
-    function doisDigitos(n) {
-        return String(n).padStart(2, '0');
-    }
-
-    function sortearTempo() {
-        // número entre 7,0 e 9,0 com uma casa decimal
-        return Math.round((Math.random() * 2 + 7) * 10) / 10;
-    }
-
-    function classificacao() {
-        // cópia da lista ordenada pelo menor tempo acumulado
-        return listaCavalo.slice().sort((a, b) => a.total - b.total);
-    }
-
-    // ======================================================
-    //                  CONFIGURAÇÃO
-    // ======================================================
-    function criarCampos() {
-        let qtd = Number(ipt_qtdCavalos.value);
-        let nVoltas = Number(ipt_nVoltas.value);
-        p_erroConfig.innerHTML = '';
-
-        if (!Number.isInteger(qtd) || qtd < 2 || qtd > 6) {
-            p_erroConfig.innerHTML = 'A quantidade de cavalos precisa ser de 2 a 6.';
-            return;
-        }
-        if (!Number.isInteger(nVoltas) || nVoltas < 1) {
-            p_erroConfig.innerHTML = 'A quantidade de voltas precisa ser um número inteiro positivo.';
-            return;
-        }
-
-        let campos = '';
-        for (let i = 0; i < qtd; i++) {
-            campos += `
-                <label for="ipt_nome${i}">Cavalo ${doisDigitos(i + 1)}:</label>
-                <input type="text" id="ipt_nome${i}" placeholder="Ex: Relâmpago" oninput="atualizarAposta()">`;
-        }
-        div_nomes.innerHTML = campos;
-        div_cadastro.classList.remove('escondido');
-        atualizarAposta();
-    }
-
-    function nomeDigitado(i) {
-        let valor = document.getElementById('ipt_nome' + i).value.trim();
-        return valor || `Cavalo ${doisDigitos(i + 1)}`;
-    }
-
-    function atualizarAposta() {
-        let qtd = Number(ipt_qtdCavalos.value);
-        let opcoes = '';
-        for (let i = 0; i < qtd; i++) {
-            opcoes += `<option value="${i}">${nomeDigitado(i)}</option>`;
-        }
-        let selecionado = sel_aposta.value;
-        sel_aposta.innerHTML = opcoes;
-        if (selecionado !== '') sel_aposta.value = selecionado;
-    }
-
-    // ======================================================
-    //                  CORRIDA
-    // ======================================================
-    function darLargada() {
-        let qtd = Number(ipt_qtdCavalos.value);
-        voltas = Number(ipt_nVoltas.value);
-        listaCavalo = [];
-
-        let nomesUsados = [];
-        for (let i = 0; i < qtd; i++) {
-            let nome = nomeDigitado(i);
-            if (nomesUsados.includes(nome.toLowerCase())) {
-                p_erroCadastro.innerHTML = `O nome "${nome}" foi usado duas vezes. Escolha nomes diferentes!`;
-                return;
-            }
-            nomesUsados.push(nome.toLowerCase());
-
-            listaCavalo.push({
-                numero: i,
-                nome: nome,
-                total: 0,
-                tempos: [],     // tempo de cada volta
-                acumulados: []  // tempo acumulado em cada volta
-            });
-        }
-
-        aposta = Number(sel_aposta.value);
-        b_aposta.innerHTML = listaCavalo[aposta].nome;
-
-        sec_config.classList.add('escondido');
-        sec_corrida.classList.remove('escondido');
-
-        montarPista();
-        voltaAtual = 0;
-        timer = setInterval(correrVolta, 1300);
-    }
-
-    function montarPista() {
-        let html = '';
-        for (let i = 0; i < listaCavalo.length; i++) {
-            html += `
-                <div class="raia" style="background:${coresRaias[i]}22">
-                    <span class="nome-raia">${listaCavalo[i].nome}</span>
-                    <div class="cavalinho" id="cav_${i}">🏇</div>
-                </div>`;
-        }
-        html += '<div class="chegada"></div>';
-        div_pista.innerHTML = html;
-    }
-
-    function correrVolta() {
-        voltaAtual++;
-
-        // sorteia o tempo de cada cavalo nesta volta
-        for (let i = 0; i < listaCavalo.length; i++) {
-            let sorteio = sortearTempo();
-            let cavalo = listaCavalo[i];
-            cavalo.total = Math.round((cavalo.total + sorteio) * 10) / 10;
-            cavalo.tempos.push(sorteio);
-            cavalo.acumulados.push(cavalo.total);
-        }
-
-        mostrarVolta();
-        moverCavalos();
-
-        if (voltaAtual >= voltas) {
-            clearInterval(timer);
-            h2_statusCorrida.innerHTML = '🏁 Fim da corrida!';
-            setTimeout(mostrarPodio, 900);
-        } else {
-            h2_statusCorrida.innerHTML = `Correndo... volta ${voltaAtual} de ${voltas}`;
-        }
-    }
-
-    function mostrarVolta() {
-        let ranking = classificacao();
-        let lider = ranking[0];
-        let segundo = ranking[1];
-        let diferenca = segundo.total - lider.total;
-
-        let linhas = '';
-        for (let i = 0; i < listaCavalo.length; i++) {
-            let c = listaCavalo[i];
-            let posicao = ranking.indexOf(c) + 1;
-            let classe = c === lider ? 'lider-linha' : '';
-            linhas += `
-                <tr class="${classe}">
-                    <td>${posicao}º</td>
-                    <td>${c === lider ? '👑 ' : ''}${c.nome}</td>
-                    <td>${formatar(c.tempos[voltaAtual - 1])}</td>
-                    <td>${formatar(c.total)}</td>
-                </tr>`;
-        }
-
-        let textoLider;
-        if (diferenca === 0) {
-            textoLider = `🤝 Empate na liderança entre <b>${lider.nome}</b> e <b>${segundo.nome}</b>!`;
-        } else {
-            textoLider = `🏆 <b>${lider.nome}</b> está ganhando, com <b>${formatar(diferenca)}s</b> de vantagem sobre <b>${segundo.nome}</b>`;
-        }
-
-        let card = `
-            <div class="volta">
-                <div class="volta-titulo">Volta ${doisDigitos(voltaAtual)}</div>
-                <table>
-                    <tr><th>Pos.</th><th>Cavalo</th><th>Tempo da volta</th><th>Tempo acumulado</th></tr>
-                    ${linhas}
-                </table>
-                <div class="volta-lider">${textoLider}</div>
-            </div>`;
-
-        // a volta mais recente aparece em cima
-        div_voltas.innerHTML = card + div_voltas.innerHTML;
-    }
-
-    function moverCavalos() {
-        let ranking = classificacao();
-        let melhor = ranking[0].total;
-        let progresso = voltaAtual / voltas;
-
-        for (let i = 0; i < listaCavalo.length; i++) {
-            let atraso = listaCavalo[i].total - melhor;
-            // o líder vai na frente; quem está atrás fica um pouco para trás
-            let posicao = progresso * 85 - atraso * 3;
-            if (posicao < 0) posicao = 0;
-            document.getElementById('cav_' + i).style.left = posicao + '%';
-        }
-    }
-
-    function mostrarPodio() {
-        let ranking = classificacao();
-        let classes = ['ouro', 'prata', 'bronze'];
-        let ordemVisual = [1, 0, 2]; // 2º, 1º, 3º
-        let html = '';
-
-        for (let k = 0; k < ordemVisual.length; k++) {
-            let pos = ordemVisual[k];
-            if (pos >= ranking.length) continue;
-            let c = ranking[pos];
-            html += `
-                <div class="degrau ${classes[pos]}">
-                    <div class="nome">${pos === 0 ? '👑 ' : ''}${c.nome}</div>
-                    <div class="tempo">${formatar(c.total)}s</div>
-                    <div class="bloco">${pos + 1}º</div>
-                </div>`;
-        }
-        div_degraus.innerHTML = html;
-        div_podio.classList.remove('escondido');
-        div_podio.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // ======================================================
-    //                  ENCERRAMENTO
-    // ======================================================
-    function mostrarEncerramento() {
-        sec_corrida.classList.add('escondido');
-        sec_encerramento.classList.remove('escondido');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        let ranking = classificacao();
-        let medalhas = ['🥇', '🥈', '🥉'];
-        let cartoes = '';
-
-        for (let p = 0; p < 3 && p < ranking.length; p++) {
-            let c = ranking[p];
-            let cores = coresCavalos[c.numero];
-
-            let listaVoltas = '';
-            for (let v = c.tempos.length - 1; v >= 0; v--) {
-                listaVoltas += `<li>Volta ${doisDigitos(v + 1)} – ${formatar(c.tempos[v])} – ${formatar(c.acumulados[v])}</li>`;
-            }
-
-            cartoes += `
-                <div class="cartao ${p === 0 ? 'campeao' : ''}">
-                    ${p === 0 ? '<div class="coroa">👑</div><h3>GRANDE CAMPEÃO!</h3>' : ''}
-                    ${desenharCavalo(cores.corpo, cores.crina, coresRaias[c.numero], p + 1)}
-                    <h3>${medalhas[p]} ${p + 1}º lugar – ${c.nome}</h3>
-                    <p><b>Tempo total: ${formatar(c.total)}s</b></p>
-                    <ul>${listaVoltas}</ul>
-                </div>`;
-        }
-        div_cartoes.innerHTML = cartoes;
-
-        // resultado da aposta
-        let campeao = ranking[0];
-        if (campeao.numero === aposta) {
-            div_resultadoAposta.innerHTML = `
-                <div class="aposta-resultado ganhou-aposta">
-                    🎉 Você apostou em <b>${campeao.nome}</b> e ACERTOU! 🎉<br>
-                    Agora você pode girar a Roleta do Bom Dia &amp; Cia!<br>
-                    <button class="btn-vermelho" onclick="abrirRoleta()">🎡 Girar a Roleta</button>
-                </div>`;
-            soltarConfete(80);
-        } else {
-            div_resultadoAposta.innerHTML = `
-                <div class="aposta-resultado perdeu-aposta">
-                    😢 Você apostou em <b>${listaCavalo[aposta].nome}</b>, mas quem venceu foi <b>${campeao.nome}</b>.<br>
-                    Não foi dessa vez! Tente de novo numa nova corrida.
-                </div>`;
-            soltarConfete(30);
-        }
-    }
-
-    // ======================================================
-    //                  ROLETA
-    // ======================================================
-    function abrirRoleta() {
-        montarRoleta();
-        div_modalRoleta.classList.remove('escondido');
-    }
-
-    function montarRoleta() {
-        let fatia = 360 / premios.length;
-        let svg = '';
-
-        for (let i = 0; i < premios.length; i++) {
-            let inicio = (i * fatia - 90) * Math.PI / 180;
-            let fim = ((i + 1) * fatia - 90) * Math.PI / 180;
-            let x1 = 200 + 190 * Math.cos(inicio), y1 = 200 + 190 * Math.sin(inicio);
-            let x2 = 200 + 190 * Math.cos(fim),    y2 = 200 + 190 * Math.sin(fim);
-            let meio = i * fatia + fatia / 2;
-
-            svg += `<path d="M200 200 L${x1} ${y1} A190 190 0 0 1 ${x2} ${y2} Z"
-                          fill="${premios[i].cor}" stroke="#fff" stroke-width="4"/>`;
-            svg += `<text x="200" y="62" fill="#fff" font-size="19" font-weight="700"
-                          text-anchor="middle" font-family="Fredoka, sans-serif"
-                          transform="rotate(${meio} 200 200)">${premios[i].curto}</text>`;
-        }
-        svg += '<circle cx="200" cy="200" r="190" fill="none" stroke="#1d2b53" stroke-width="8"/>';
-        svg += '<circle cx="200" cy="200" r="38" fill="#ffd23f" stroke="#1d2b53" stroke-width="6"/>';
-        svg += '<text x="200" y="208" text-anchor="middle" font-size="26">☀️</text>';
-        svg_roleta.innerHTML = svg;
-    }
-
-    function girarRoleta() {
-        if (roletaGirou) return;
-        roletaGirou = true;
-        btn_girar.disabled = true;
-        btn_girar.innerHTML = 'Girando...';
-        div_seta.classList.add('tremendo');
-
-        let sorteado = Math.floor(Math.random() * premios.length);
-        let fatia = 360 / premios.length;
-        // ângulo para que o meio da fatia sorteada pare embaixo da seta (no topo)
-        let alvo = 360 - (sorteado * fatia + fatia / 2);
-        // um pequeno desvio para não parar sempre no meio exato
-        alvo += (Math.random() - 0.5) * (fatia * 0.6);
-
-        rotacaoRoleta += 360 * 7 + ((alvo - rotacaoRoleta % 360) + 360) % 360;
-        svg_roleta.style.transform = `rotate(${rotacaoRoleta}deg)`;
-
-        setTimeout(() => {
-            div_seta.classList.remove('tremendo');
-            mostrarPremio(premios[sorteado]);
-        }, 6300);
-    }
-
-    function mostrarPremio(premio) {
-        div_modalRoleta.classList.add('escondido');
-        h2_premio.innerHTML = `Você ganhou ${premio.nome}!`;
-        div_premioDesenho.innerHTML = premio.desenho();
-        div_modalPremio.classList.remove('escondido');
-        soltarConfete(150);
-
-        div_resultadoAposta.innerHTML = `
-            <div class="aposta-resultado ganhou-aposta">
-                🎁 Seu prêmio na Roleta do Bom Dia &amp; Cia: <b>${premio.nome}</b>!
-                <div class="premio-desenho">${premio.desenho()}</div>
-            </div>`;
-    }
-
-    function fecharPremio() {
-        div_modalPremio.classList.add('escondido');
-    }
-
-    function soltarConfete(qtd) {
-        let cores = ['#e63946', '#ffd23f', '#4ecdc4', '#5f6cff', '#ff9f1c', '#f15bb5'];
-        for (let i = 0; i < qtd; i++) {
-            let c = document.createElement('div');
-            c.className = 'confete';
-            c.style.left = Math.random() * 100 + 'vw';
-            c.style.background = cores[i % cores.length];
-            c.style.animationDuration = (2 + Math.random() * 3) + 's';
-            c.style.animationDelay = (Math.random() * 1.2) + 's';
-            c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-            document.body.appendChild(c);
-            setTimeout(() => c.remove(), 6500);
-        }
-    }
-
-    // ======================================================
-    //                  DESENHOS (SVG)
-    // ======================================================
-    function desenharCavalo(corpo, crina, fundo, numero) {
-        return `
-        <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="95" fill="${fundo}" opacity=".25"/>
-            <!-- pescoço -->
-            <path d="M112 195 C115 150 120 118 132 92 L172 88 C180 128 182 160 188 195 Z" fill="${corpo}" stroke="#1d2b53" stroke-width="3"/>
-            <!-- manta com número -->
-            <path d="M118 160 L184 160 L188 195 L113 195 Z" fill="${fundo}" stroke="#1d2b53" stroke-width="3"/>
-            <text x="150" y="187" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" font-family="Fredoka, sans-serif">${numero}</text>
-            <!-- cabeça -->
-            <path d="M136 44 C115 58 78 90 60 116 C52 132 68 148 90 142 C110 136 132 118 172 92 C176 70 168 46 150 40 Z" fill="${corpo}" stroke="#1d2b53" stroke-width="3"/>
-            <!-- focinho -->
-            <ellipse cx="72" cy="128" rx="20" ry="15" transform="rotate(-30 72 128)" fill="#000" opacity=".18"/>
-            <ellipse cx="66" cy="124" rx="4" ry="3" fill="#1d2b53"/>
-            <!-- orelha -->
-            <path d="M146 44 L156 12 L168 48 Z" fill="${corpo}" stroke="#1d2b53" stroke-width="3"/>
-            <path d="M151 40 L156 22 L162 42 Z" fill="#000" opacity=".2"/>
-            <!-- crina -->
-            <path d="M152 36 Q178 34 172 56 Q192 64 180 82 Q198 96 184 112 Q200 128 188 146 Q196 158 186 170 L176 92 Z" fill="${crina}" stroke="#1d2b53" stroke-width="3"/>
-            <!-- olho -->
-            <circle cx="138" cy="70" r="9" fill="#fff" stroke="#1d2b53" stroke-width="2"/>
-            <circle cx="135" cy="71" r="5" fill="#1d2b53"/>
-            <circle cx="133" cy="69" r="1.6" fill="#fff"/>
-            <!-- sorriso -->
-            <path d="M74 140 Q88 146 100 136" fill="none" stroke="#1d2b53" stroke-width="3" stroke-linecap="round"/>
-        </svg>`;
-    }
-
-    function desenharPlaystation() {
-        return `
-        <svg viewBox="0 0 240 200">
-            <!-- console -->
-            <rect x="140" y="20" width="60" height="150" rx="12" fill="#fff" stroke="#1d2b53" stroke-width="4"/>
-            <rect x="158" y="20" width="24" height="150" fill="#1d2b53"/>
-            <circle cx="170" cy="150" r="5" fill="#5f6cff"/>
-            <!-- controle -->
-            <path d="M30 110 C20 110 10 150 18 175 C24 190 44 188 52 172 L66 150 L134 150 L148 172 C156 188 176 190 182 175 C190 150 180 110 170 110 Z"
-                  fill="#f2f2f2" stroke="#1d2b53" stroke-width="4"/>
-            <rect x="80" y="112" width="40" height="24" rx="6" fill="#1d2b53"/>
-            <!-- direcional -->
-            <rect x="40" y="126" width="24" height="8" rx="2" fill="#1d2b53"/>
-            <rect x="48" y="118" width="8" height="24" rx="2" fill="#1d2b53"/>
-            <!-- botões -->
-            <circle cx="152" cy="120" r="5" fill="none" stroke="#2a9d8f" stroke-width="3"/>
-            <circle cx="164" cy="130" r="5" fill="none" stroke="#e63946" stroke-width="3"/>
-            <circle cx="140" cy="130" r="5" fill="none" stroke="#f15bb5" stroke-width="3"/>
-            <circle cx="152" cy="140" r="5" fill="none" stroke="#5f6cff" stroke-width="3"/>
-            <!-- analógicos -->
-            <circle cx="80" cy="150" r="10" fill="#1d2b53"/>
-            <circle cx="120" cy="150" r="10" fill="#1d2b53"/>
-            <!-- brilhos -->
-            <text x="20" y="40" font-size="30">✨</text>
-            <text x="100" y="60" font-size="22">⭐</text>
-        </svg>`;
-    }
-
-    function desenharDinheiro() {
-        let notas = '';
-        for (let i = 0; i < 4; i++) {
-            notas += `
-            <g transform="translate(${30 + i * 8} ${110 - i * 16}) rotate(${-8 + i * 5})">
-                <rect width="160" height="70" rx="6" fill="#7ac74f" stroke="#1d2b53" stroke-width="4"/>
-                <rect x="10" y="10" width="140" height="50" rx="4" fill="none" stroke="#2a6b2a" stroke-width="2"/>
-                <circle cx="80" cy="35" r="18" fill="#a8e28a" stroke="#2a6b2a" stroke-width="2"/>
-                <text x="80" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#2a6b2a">$</text>
-                <text x="22" y="30" font-size="13" font-weight="700" fill="#2a6b2a">R$</text>
-                <text x="118" y="54" font-size="13" font-weight="700" fill="#2a6b2a">100</text>
-            </g>`;
-        }
-        return `
-        <svg viewBox="0 0 240 210">
-            ${notas}
-            <circle cx="40" cy="185" r="16" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/>
-            <circle cx="70" cy="190" r="14" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/>
-            <circle cx="205" cy="182" r="16" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/>
-            <text x="120" y="205" text-anchor="middle" font-size="26" font-weight="700" fill="#1d2b53" font-family="Fredoka, sans-serif">R$ 1.000,00</text>
-        </svg>`;
-    }
-
-    function desenharPistaHotWheels() {
-        return `
-        <svg viewBox="0 0 240 200">
-            <!-- loop -->
-            <circle cx="120" cy="90" r="60" fill="none" stroke="#ff7b00" stroke-width="18"/>
-            <circle cx="120" cy="90" r="60" fill="none" stroke="#1d2b53" stroke-width="2" stroke-dasharray="10 8"/>
-            <!-- rampas -->
-            <path d="M0 175 Q60 175 95 148" fill="none" stroke="#ff7b00" stroke-width="18" stroke-linecap="round"/>
-            <path d="M145 148 Q180 175 240 175" fill="none" stroke="#ff7b00" stroke-width="18" stroke-linecap="round"/>
-            <!-- suporte -->
-            <rect x="113" y="150" width="14" height="40" fill="#1d2b53"/>
-            <rect x="90" y="185" width="60" height="10" rx="4" fill="#1d2b53"/>
-            <!-- carrinho no topo do loop -->
-            <g transform="translate(95 18)">
-                <path d="M0 18 L10 6 L34 4 L48 16 L50 24 L0 24 Z" fill="#e63946" stroke="#1d2b53" stroke-width="3"/>
-                <rect x="14" y="8" width="16" height="8" fill="#bde0fe"/>
-                <circle cx="12" cy="26" r="6" fill="#1d2b53"/>
-                <circle cx="40" cy="26" r="6" fill="#1d2b53"/>
-            </g>
-            <!-- chamas -->
-            <text x="20" y="150" font-size="26">🔥</text>
-            <text x="190" y="40" font-size="24">⚡</text>
-        </svg>`;
-    }
-
-    function desenharCasaBarbie() {
-        return `
-        <svg viewBox="0 0 240 210">
-            <!-- telhado -->
-            <path d="M20 90 L120 15 L220 90 Z" fill="#ff4fa3" stroke="#1d2b53" stroke-width="4" stroke-linejoin="round"/>
-            <circle cx="120" cy="60" r="14" fill="#fff" stroke="#1d2b53" stroke-width="3"/>
-            <path d="M120 70 C112 62 112 54 120 56 C128 54 128 62 120 70 Z" fill="#ff4fa3"/>
-            <!-- casa -->
-            <rect x="35" y="90" width="170" height="110" fill="#ffc8e6" stroke="#1d2b53" stroke-width="4"/>
-            <line x1="35" y1="145" x2="205" y2="145" stroke="#1d2b53" stroke-width="3"/>
-            <!-- janelas -->
-            <rect x="50" y="102" width="36" height="32" rx="16" fill="#bde0fe" stroke="#1d2b53" stroke-width="3"/>
-            <rect x="154" y="102" width="36" height="32" rx="16" fill="#bde0fe" stroke="#1d2b53" stroke-width="3"/>
-            <rect x="102" y="102" width="36" height="32" rx="4" fill="#bde0fe" stroke="#1d2b53" stroke-width="3"/>
-            <rect x="50" y="155" width="36" height="30" rx="4" fill="#bde0fe" stroke="#1d2b53" stroke-width="3"/>
-            <rect x="154" y="155" width="36" height="30" rx="4" fill="#bde0fe" stroke="#1d2b53" stroke-width="3"/>
-            <!-- porta -->
-            <path d="M104 200 L104 165 Q120 148 136 165 L136 200 Z" fill="#ff4fa3" stroke="#1d2b53" stroke-width="3"/>
-            <circle cx="130" cy="182" r="3" fill="#ffd23f"/>
-            <!-- escorregador -->
-            <path d="M205 120 Q235 160 232 200" fill="none" stroke="#9b5de5" stroke-width="8" stroke-linecap="round"/>
-            <text x="2" y="40" font-size="24">💖</text>
-            <text x="200" y="30" font-size="22">✨</text>
-        </svg>`;
-    }
-
-    function desenharBicicleta() {
-        return `
-        <svg viewBox="0 0 240 180">
-            <circle cx="60" cy="120" r="42" fill="none" stroke="#1d2b53" stroke-width="8"/>
-            <circle cx="180" cy="120" r="42" fill="none" stroke="#1d2b53" stroke-width="8"/>
-            <circle cx="60" cy="120" r="5" fill="#1d2b53"/>
-            <circle cx="180" cy="120" r="5" fill="#1d2b53"/>
-            <!-- quadro -->
-            <path d="M60 120 L105 120 L150 65 L85 65 Z M105 120 L85 65 M150 65 L180 120"
-                  fill="none" stroke="#e63946" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-            <!-- banco -->
-            <line x1="85" y1="65" x2="80" y2="48" stroke="#1d2b53" stroke-width="6"/>
-            <rect x="62" y="40" width="34" height="10" rx="5" fill="#1d2b53"/>
-            <!-- guidão -->
-            <line x1="150" y1="65" x2="146" y2="40" stroke="#1d2b53" stroke-width="6"/>
-            <path d="M134 38 L162 34" stroke="#1d2b53" stroke-width="7" stroke-linecap="round"/>
-            <!-- pedal -->
-            <circle cx="105" cy="120" r="10" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/>
-            <text x="190" y="40" font-size="26">⭐</text>
-        </svg>`;
-    }
-
-    function desenharTablet() {
-        return `
-        <svg viewBox="0 0 240 200">
-            <rect x="40" y="15" width="160" height="175" rx="18" fill="#1d2b53"/>
-            <rect x="52" y="30" width="136" height="140" rx="6" fill="#bde0fe"/>
-            <circle cx="120" cy="180" r="5" fill="#9aa0a6"/>
-            <!-- ícones de apps -->
-            <rect x="64" y="42" width="26" height="26" rx="6" fill="#e63946"/>
-            <rect x="107" y="42" width="26" height="26" rx="6" fill="#ffd23f"/>
-            <rect x="150" y="42" width="26" height="26" rx="6" fill="#4ecdc4"/>
-            <rect x="64" y="80" width="26" height="26" rx="6" fill="#9b5de5"/>
-            <rect x="107" y="80" width="26" height="26" rx="6" fill="#ff9f1c"/>
-            <rect x="150" y="80" width="26" height="26" rx="6" fill="#5f6cff"/>
-            <!-- carinha -->
-            <circle cx="120" cy="140" r="20" fill="#ffd23f" stroke="#1d2b53" stroke-width="2"/>
-            <circle cx="113" cy="136" r="3" fill="#1d2b53"/>
-            <circle cx="127" cy="136" r="3" fill="#1d2b53"/>
-            <path d="M111 145 Q120 153 129 145" fill="none" stroke="#1d2b53" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="190" y="30" font-size="24">✨</text>
-        </svg>`;
-    }
-</script>
+    <h3>Turfe amigo</h3>
+    <!-- separei em cadastro e corrida para que seja mais fácil de ver e entender o programa -->
+
+    <!-- essa é a parte do cadastro -->
+    <h4>Cadastro</h4>
+    <span>Insira o nome do cavalo que deseja cadastrar:</span>
+    <input type="text" id="ipt_nomeCavalo"> <br>
+    <button onclick="cadastrar()">Cadastrar cavalo</button>
+    <div id="div_msg1"></div>
+
+<!-- essa é a parte de configurar como o usuário deseja que a corrida seja -->
+    <h4>Corrida</h4>
+    <span>Insira a quantidade de voltas que o turfe terá:</span>
+    <input type="text" id="ipt_qtdVoltas"> <br>
+    <span>Insira quantos cavalos participarão da corrida:</span>
+    <input type="text" id="ipt_qtdCavalos"> <br>
+    <button onclick="iniciar()">Dar a largada</button>
+    <div id="div_msg2"></div>
+    
 </body>
 </html>
+<script>
+    let listaCavalos = []
+
+    function cadastrar(){
+        let nome = ipt_nomeCavalo.value
+
+        if (nome == ''){
+            alert('Não é possível cadastrar um cavalo sem nome!')
+        } else if (listaCavalos.length >= 6){
+            alert('Número máximo de cavalos atingido!')
+        } else {
+            let cavalo = {
+                nome: nome,
+                tempoAcumulado: 0
+            }
+            listaCavalos.push(cavalo)
+            div_msg1.innerHTML = `Cavalo adicionado com sucesso! <br>
+            Total de cavalos adicionados: ${listaCavalos.length}`
+        }
+    }
+
+    function iniciar(){
+        let qtdVoltas = Number(ipt_qtdVoltas.value)
+        let qtdCavalos = Number(ipt_qtdCavalos.value)
+        let msg = ''
+        // variáveis para que possamos validar o pódio
+        // botei numeros muito grandes para que seja mais fácil validar numeros menores
+        let primeiroTempo = 1000000000
+        let segundoTempo = 1000000000
+        let terceiroTempo = 1000000000
+        let primeiroLugar = ''
+        let segundoLugar = ''
+        let terceiroLugar = ''
+
+
+        // validações para que o código rode corretamente
+        if (qtdVoltas <= 0 || isNaN(qtdVoltas)){
+            alert('Insira um número válido de voltas!')
+        } else if (qtdCavalos < 2 || isNaN(qtdCavalos)){
+            alert('O turfe deve ter no mínimo dois cavalos!')
+        } else if (qtdCavalos > 6){
+            alert('O turfe deve ter no máximo seis cavalos!')
+        } else if (listaCavalos.length < qtdCavalos){
+            alert(`Você adicionou apenas ${listaCavalos.length} cavalos. Adicione mais cavalos!`)
+        } // quando está tudo certinho, o programa começa a rodar aqui
+        else {
+            let participantes = []
+            // zerar tempo dos cavalos
+            for (let i = 0; i < listaCavalos.length; i++){
+                listaCavalos[i].tempoAcumulado = 0;
+            }
+            // adicionar cavalos aos participantes
+            for (let i = 0; i < qtdCavalos; i++){
+                participantes.push(listaCavalos[i])
+            }
+            // esse eh o for enorme eh o for da corrida
+
+            // esse primeiro for conta as voltas, ele tem q vim 1º p/ q o numero aleatorio seja adicionado
+            // de acordo com as voltas
+            for (let volta = 1; volta <= qtdVoltas; volta++){
+                msg += `<b>Volta ${volta}</b> <br>`
+
+                // aqui ele roda toda a lista de participantes para adicionar ao cavalo o tempo sorteado
+                // ele faz isso por volta, 1º o programa conta a volta > 2º adiciona a cada cavalo o tempo sorteado
+                for (let i = 0; i < participantes.length; i ++){
+                let tempo = Number((7 + Math.random() * 2).toFixed(2));
+                participantes[i].tempoAcumulado += tempo
+                msg += `<b>${participantes[i].nome}</b> - ${tempo} - ${participantes[i].tempoAcumulado.toFixed(2)}`
+
+
+                // pra manter a formatacao da msg igual a parte 1, esse if eh pra adicionar o hifen a msg!
+                // enquanto nao chegar ao ultimo, ele vai adicionar o hifen na msg
+
+                if (i < participantes.length - 1){
+                msg += ` - `
+                }
+            }
+
+            // adicionar quebra de linha ao terminar o loop da volta
+            msg += `<br> <br>`                
+            }
+
+            // aqui eh a nossa validação do pódio: ela percorre a lista toda de participantes e compara
+            // o tempo acumulado de cada cavalo ao numero q ta atualmente na variavel de 1º, 2º e 3º lugar
+
+            for (let i = 0; i < participantes.length; i++){
+
+            // nós temos que "empurrar" pra baixo no primeiro e segundo lugar,
+            // para garantir que todos estejam preenchidos!
+            if (participantes[i].tempoAcumulado < primeiroTempo){
+                terceiroLugar = segundoLugar
+                terceiroTempo = segundoTempo
+                segundoLugar = primeiroLugar
+                segundoTempo = primeiroTempo
+                primeiroLugar = participantes[i].nome
+                primeiroTempo = participantes[i].tempoAcumulado
+            } else if (participantes[i].tempoAcumulado < segundoTempo){
+                terceiroLugar = segundoLugar
+                terceiroTempo = segundoTempo
+                segundoLugar = participantes[i].nome
+                segundoTempo = participantes[i].tempoAcumulado
+            } else if (participantes[i].tempoAcumulado < terceiroTempo){
+                terceiroLugar = participantes[i].nome
+                terceiroTempo = participantes[i].tempoAcumulado
+            }
+    }
+
+        msg += `<b>Pódio</b> <br>`
+        msg += `<b>1º lugar:</b> ${primeiroLugar} - Completou em ${primeiroTempo.toFixed(2)} segundos <br>`
+        msg += `<b>2º lugar:</b> ${segundoLugar} - Completou em  ${segundoTempo.toFixed(2)} segundos <br>`
+        if (terceiroLugar != ''){
+        msg += `<b>3º lugar:</b> ${terceiroLugar} - Completou em ${terceiroTempo.toFixed(2)} segundos`
+    }
+
+            div_msg2.innerHTML = `${msg} <br>`
+
+        }
+    }
+</script>
